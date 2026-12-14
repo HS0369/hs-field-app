@@ -19,6 +19,7 @@ dl{display:grid;grid-template-columns:100px 1fr;gap:4px 8px}dt{color:var(--m)}dd
 #lg{max-width:340px;margin:12vh auto;background:#fff;padding:22px;border-radius:14px;border:1px solid var(--l)}
 input,select,textarea{font-size:16px}#nv{display:flex;overflow-x:auto;max-width:100%}.tab{white-space:nowrap}
 @media(max-width:700px){main{padding:10px}header{padding-top:max(8px,env(safe-area-inset-top))}table,thead,tbody,tr,td{display:block;min-width:0}thead{display:none}tr{padding:10px 12px;border-bottom:1px solid var(--l)}td{border:0;padding:1px 0}td:first-child{font-weight:700;color:var(--n)}.w{border:0;background:none}tr[data-id],tr[data-p],tr[data-h]{background:#fff;border:1px solid var(--l);border-radius:12px;margin-bottom:8px}.btn{padding:11px 14px}dialog{width:100vw;max-width:100vw;max-height:100vh;height:100vh;border-radius:0}}
+@media(max-width:700px){.rt table{display:table;min-width:640px}.rt thead{display:table-header-group}.rt tbody{display:table-row-group}.rt tr{display:table-row;padding:0;border-bottom:0}.rt td{display:table-cell;padding:9px 10px}.rt td:first-child{color:inherit;font-weight:400}}
 </style></head><body>
 <div id="lg" hidden><h1>Health<span>Space</span> Admin</h1><form id="lf"><label>Username<input name="username" autocomplete="username"></label><label>Password<input name="password" type="password" autocomplete="current-password"></label><p class="err" id="le"></p><button class="btn" style="width:100%">Login</button></form></div>
 <div id="app" hidden><header><h1>Health<span>Space</span> Admin</h1><nav id="nv"></nav><span id="who" style="font-size:.85rem;color:var(--m)"></span><button class="btn g" onclick="out()">Logout</button></header><main id="mn"></main></div>
@@ -44,13 +45,13 @@ function form(title,html,ok,fn){modal(`<h3>${title}</h3><form id="fm">${html}<p 
   $('#fm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{await fn(Object.fromEntries(new FormData(e.target)));D.close();await reload()}catch(x){$('#fe').textContent=x.message;b.disabled=false}}}
 
 async function boot(){$('#lg').hidden=true;$('#app').hidden=false;$('#who').textContent=U.name+' · '+U.role;
-  const tabs=[['dash','Dashboard'],['orders','Orders'],['pk','Packages',can('pkg')],['ph','Phlebotomists']].filter(t=>t[2]!==false);
+  const tabs=[['dash','Dashboard'],['orders','Orders'],['pk','Packages',can('pkg')],['ph','Phlebotomists'],['rp','Reports'],['at','Attendance']].filter(t=>t[2]!==false);
   $('#nv').innerHTML=tabs.map(t=>`<button class="tab" data-t="${t[0]}">${t[1]}</button>`).join('');
   $('#nv').onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;draw()}};await reload()}
 async function reload(){const m=$('#mn');
   try{[A,PH]=await Promise.all([api('adminOrders'),api('adminPhlebos')]);if(can('pkg'))P=await api('adminPackages');draw()}
   catch(e){m.innerHTML=`<p class="err">${E(e.message)} <button class="btn" onclick="reload()">Retry</button></p>`}}
-function draw(){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));({dash,orders,pk,ph})[tab]()}
+function draw(){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));({dash,orders,pk,ph,rp,at:att})[tab]()}
 const live=A=>A.filter(o=>o.status!=='Cancelled');
 
 function dash(){const t=today(),L=live(A),n=s=>L.filter(o=>o.status===s).length,paid=L.filter(o=>o.paymentStatus==='Paid'),
@@ -90,6 +91,31 @@ function ph(){const st=n=>{const o=live(A).filter(x=>x.phleboName===n);return[o.
   $('#mn').innerHTML=`<div class="bar"><button class="btn" id="nh">+ Add phlebotomist</button></div><div class="w"><table><thead><tr><th>Name</th><th>Mobile</th><th>Email</th><th>Assigned</th><th>Collected</th><th>Status</th></tr></thead><tbody id="tb">${PH.map(p=>{const s=st(p.name);return`<tr data-h="${p.mobile}"><td>${E(p.name)}</td><td>${p.mobile}</td><td>${E(p.email)}</td><td>${s[0]}</td><td>${s[1]}</td><td>${badge(p.active?'Active':'Inactive')}</td></tr>`}).join('')}</tbody></table></div>`;
   const f=p=>form(p.mobile?'Edit phlebotomist':'New phlebotomist',`<label>Name<input name="name" value="${E(p.name)}" required></label><label>Mobile (10 digits)<input name="mobile" value="${E(p.mobile)}" maxlength="10" ${p.mobile?'readonly':''} required></label><label>Email<input name="email" value="${E(p.email)}"></label><label><input type="checkbox" name="active" value="1" style="width:auto"${p.active!==false?' checked':''}> Active</label>`,'Save',d=>api('adminSavePhlebo',{...d,active:d.active==='1'}));
   if(can('ops')){$('#nh').onclick=()=>f({});$('#tb').onclick=e=>{const r=e.target.closest('tr');r&&f(PH.find(p=>p.mobile===r.dataset.h))}}else $('#nh').hidden=true}
+const R={},show=h=>D.open?D.innerHTML='<button class="x" onclick="D.close()">×</button>'+h:modal(h);
+function tbl(id,t,cols,rs){R[id]={c:cols.map(c=>c[0]),r:rs};return `<h3>${t} <button class="btn g" data-x="${id}">Export CSV</button></h3><div class="w rt"><table><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${rs.map(r=>`<tr>${cols.map(c=>`<td>${E(c[2]?c[2](r[c[0]]):r[c[0]])}</td>`).join('')}</tr>`).join('')||'<tr><td>No data</td></tr>'}</tbody></table></div>`}
+function rp(){const t=today();F.rf=F.rf||t.slice(0,8)+'01';F.rt=F.rt||t;F.rg=F.rg||'day';
+ $('#mn').innerHTML=`<div class="bar"><input type="date" id="rf" value="${F.rf}"><input type="date" id="rt" value="${F.rt}"><select id="rg">${[['day','Daily'],['week','Weekly'],['month','Monthly']].map(x=>`<option value="${x[0]}"${F.rg===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select><button class="btn" id="rl">Load</button></div><div id="rb"></div>`;
+ const run=async()=>{F.rf=$('#rf').value;F.rt=$('#rt').value;F.rg=$('#rg').value;$('#rb').textContent='Loading…';
+  try{const r=await api('adminReport',{from:F.rf,to:F.rt,group:F.rg}),s=r.summary,p=v=>v+'%',
+   K=[['Bookings',s.bookings],['Collected',s.collected],['Cancelled',s.cancelled],['Revenue (Paid)',inr(s.revenue)],['– Cash',inr(s.cash)],['– Online',inr(s.online)],['Pending verification',inr(s.pendingVerification)],['Unpaid',inr(s.unpaid)]];
+   $('#rb').innerHTML=`<div class="tiles">${K.map(x=>`<div class="t"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div>`
+   +tbl('period-report','Bookings &amp; revenue',[['period','Period'],['bookings','Bookings'],['collected','Collected'],['revenue','Revenue',inr]],r.periods)
+   +tbl('package-revenue','Package-wise revenue',[['package','Package'],['bookings','Bookings'],['revenue','Revenue',inr]],r.packages)
+   +tbl('phlebo-scorecard','Phlebotomist scorecard',[['name','Name'],['assigned','Assigned'],['collected','Collected'],['completion','Completion',p],['attendance','Attendance',p],['avgMinutes','Avg min/visit'],['cash','Cash collected',inr],['score','Score /100']],r.phlebos)
+   +'<p style="color:var(--m);font-size:.85rem">Score = 60% completion + 40% attendance (days present ÷ days with assigned orders). Revenue counts Paid orders only, once each; Pending Verification is never revenue.</p>'
+   +tbl('pending-payments','Pending payments',[['orderId','Order'],['date','Date'],['name','Patient'],['mobile','Mobile'],['package','Package'],['amount','Amount',inr],['paymentStatus','Payment'],['status','Status']],r.pending)}
+  catch(x){$('#rb').innerHTML=`<p class="err">${E(x.message)}</p>`}};
+ $('#rl').onclick=run;$('#rb').onclick=e=>{const x=e.target.dataset.x;if(x)csv(R[x].c,R[x].r,x)};run()}
+function att(){const t=today();F.af=F.af||new Date(Date.now()-6*864e5).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});F.ato=F.ato||t;
+ $('#mn').innerHTML=`<div class="bar"><input type="date" id="af" value="${F.af}"><input type="date" id="ato" value="${F.ato}"><button class="btn" id="al">Load</button></div><div id="ab"></div>`;
+ const run=async()=>{F.af=$('#af').value;F.ato=$('#ato').value;$('#ab').textContent='Loading…';
+  try{const r=await api('adminAttendance',{from:F.af,to:F.ato}),m=F.af<=t&&F.ato>=t?PH.filter(p=>p.active&&!r.some(x=>x.mobile===p.mobile&&x.date===t)).map(p=>p.name):[];
+   R.att={c:['date','time','name','mobile'],r};
+   $('#ab').innerHTML=(m.length?`<p class="err">Not marked today: ${E(m.join(', '))}</p>`:'')+`<h3>Attendance (${r.length}) <button class="btn g" data-x="att">Export CSV</button></h3><div class="w rt"><table><thead><tr><th>Date</th><th>Time</th><th>Phlebotomist</th><th>Mobile</th><th>Selfie</th></tr></thead><tbody>${r.map((x,i)=>`<tr><td>${x.date}</td><td>${x.time}</td><td>${E(x.name)}</td><td>${x.mobile}</td><td><button class="btn g" data-s="${i}">View</button></td></tr>`).join('')||'<tr><td>No records</td></tr>'}</tbody></table></div>`;
+   $('#ab').onclick=async e=>{const x=e.target.dataset.x,s=e.target.dataset.s;if(x)csv(R.att.c,R.att.r,'attendance');
+    if(s!==undefined){show('<p>Loading…</p>');try{const p=await api('adminPhoto',{url:r[s].selfie});show(`<h3>${E(r[s].name)} · ${r[s].date} ${r[s].time}</h3><img src="${p.dataUrl}" style="width:100%;border-radius:8px">`)}catch(z){show('<p class="err">'+E(z.message)+'</p>')}}}}
+  catch(x){$('#ab').innerHTML=`<p class="err">${E(x.message)}</p>`}};
+ $('#al').onclick=run;run()}
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(T&&U)boot();else $('#lg').hidden=false;
 </script></body></html>
