@@ -49,7 +49,7 @@ async function api(action,data={}){
   let r,j;
   try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:S.tok,data})})}
   catch(e){throw Er('Network problem. Check your internet and retry.','NET')}
-  try{j=await r.json()}catch(e){throw Er('Invalid server response. Check the Web App URL and that access is "Anyone".','BAD')}
+  let t='';try{t=await r.text();j=JSON.parse(t)}catch(e){throw Er('Invalid server response (HTTP '+r.status+'): '+t.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,140),'BAD')}
   if(!j.ok){
     if(S.tok&&(j.code==='SESSION_EXPIRED'||j.code==='AUTH'||j.code==='FORBIDDEN'))logout(j.error);
     else if(j.code==='ATTENDANCE'){S.att=0;save();vSelfie('Please take your attendance selfie.')}
@@ -107,17 +107,18 @@ function vHome(){const s=D.stats,dt=new Date().toLocaleDateString('en-IN',{timeZ
   <button class="btn full" id="g1">View assigned orders</button>`;
   $('#g1').onclick=()=>{tab='orders';draw()}}
 
-const maps=o=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([o.address,o.landmark,o.pincode,'Nashik'].filter(Boolean).join(', '));
-const info=o=>`<div class="meta">📱 ${esc(o.mobile)}<br>📍 ${esc(o.address)}${o.landmark?', '+esc(o.landmark):''} – ${esc(o.pincode)}<br>🧪 ${esc(o.package)} · <b>${inr(o.amount)}</b><br>📅 ${esc(o.date)} · 🕒 ${esc(o.slot)}<br>💳 <span class="bd ${o.paymentStatus==='Paid'?'ok':'w'}">${esc(o.paymentStatus)}</span></div>`;
+const maps=o=>o.lat&&o.lng?`https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lng}&travelmode=driving`:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([o.landmark,o.address,o.pincode,'Nashik, Maharashtra, India'].filter(Boolean).join(', ')),
+  mapLbl=o=>o.lat&&o.lng?'🧭 Navigate':'🗺 Map';
+const info=o=>`<div class="meta">📱 ${esc(o.mobile)}<br>📍 ${esc(o.address)}${o.landmark?', '+esc(o.landmark):''} – ${esc(o.pincode)}${o.lat&&o.lng?' <span class="bd ok">exact location</span>':''}<br>🧪 ${esc(o.package)} · <b>${inr(o.amount)}</b><br>📅 ${esc(o.date)} · 🕒 ${esc(o.slot)}<br>💳 <span class="bd ${o.paymentStatus==='Paid'?'ok':'w'}">${esc(o.paymentStatus)}</span></div>`;
 const card=(o,up)=>`<div class="card${!o.locked&&!up?' act':''}"><div class="row sb"><h3>${esc(o.name)}</h3><span class="bd">${esc(o.status)}</span></div>${info(o)}
-  <div class="acts"><a class="btn lt" href="tel:${esc(o.mobile)}">📞 Call</a><a class="btn lt" target="_blank" rel="noopener" href="${maps(o)}">🗺 Map</a><button class="btn lt" data-d="${esc(o.orderId)}">Details</button>
+  <div class="acts"><a class="btn lt" href="tel:${esc(o.mobile)}">📞 Call</a><a class="btn lt" target="_blank" rel="noopener" href="${maps(o)}">${mapLbl(o)}</a><button class="btn lt" data-d="${esc(o.orderId)}">Details</button>
   ${o.status==='In Progress'?`<button class="btn" data-d="${esc(o.orderId)}">Complete</button>`:(!o.locked&&!up&&o.status==='Assigned'?`<button class="btn" data-s="${esc(o.orderId)}">Start</button>`:'')}</div>
-  ${up?'<p class="mut sm">Scheduled for a later date.</p>':o.locked?'<p class="mut sm">🔒 Locked – finish the current / first patient first.</p>':''}</div>`;
+  ${up?`<p class="sm" style="color:#b43c0c;font-weight:700">📅 Cannot start yet – scheduled for ${esc(o.date)}. You can start it on that day.</p>`:o.locked?'<p class="mut sm">🔒 Locked – finish the current / first patient first.</p>':''}</div>`;
 function vOrders(){const q=D.queue,u=D.upcoming;
-  $('#mn').innerHTML=(q.length?q.map(o=>card(o)).join(''):'<p class="msg">No orders due right now.</p>')+(u.length?'<h4>Upcoming</h4>'+u.map(o=>card(o,1)).join(''):'')}
+  $('#mn').innerHTML=(q.length?q.map(o=>card(o)).join(''):'<p class="msg">No orders due today.'+(u.length?` Your next order is on <b>${esc(u[0].date)}</b>.`:'')+'</p>')+(u.length?'<h4>Upcoming</h4>'+u.map(o=>card(o,1)).join(''):'')}
 
 async function start(id,b){b.disabled=true;b.textContent='Starting…';
-  try{await api('fieldStart',{orderId:id});toast('Order started')}catch(x){toast(x.message,1)}
+  try{await api('fieldStart',{orderId:id});toast('Order started')}catch(x){alert('Could not start: '+x.message)}
   await load();if(D&&D.queue.some(o=>o.orderId===id&&o.status==='In Progress')){cur=id;P={};draw()}}
 
 const upiLink=o=>`upi://pay?pa=${cfg.UpiId}&pn=${encodeURIComponent(cfg.UpiName)}&am=${o.amount}&cu=INR&tn=${encodeURIComponent('Order '+o.orderId)}`;
@@ -129,7 +130,7 @@ function vDetail(){
   const o=[...D.queue,...D.upcoming,...D.collected].find(x=>x.orderId===cur);if(!o){cur=null;return draw()}
   const prog=o.status==='In Progress',need=!['Paid','Pending Verification'].includes(o.paymentStatus),has=!!o.imageUrl||P.ok,pm=P.pm||'Cash',m=$('#mn');
   let h=`<button class="btn lt sm" id="bk">← Back</button><div class="card"><div class="row sb"><h3>${esc(o.name)}</h3><span class="bd">${esc(o.status)}</span></div>${info(o)}
-    <div class="acts"><a class="btn lt" href="tel:${esc(o.mobile)}">📞 Call</a><a class="btn lt" target="_blank" rel="noopener" href="${maps(o)}">🗺 Open in Maps</a></div></div>`;
+    <div class="acts"><a class="btn lt" href="tel:${esc(o.mobile)}">📞 Call</a><a class="btn lt" target="_blank" rel="noopener" href="${maps(o)}">${mapLbl(o)}</a></div></div>`;
   if(prog){
     h+=`<div class="card"><b>1. Tube / sample photo</b><p class="sm ${P.st==='fail'?'err':has?'ok':'mut'}">${P.st==='up'?'Uploading…':P.st==='fail'?'Upload failed: '+esc(P.msg):has?'Photo uploaded ✓':'Not uploaded yet'}</p>
       ${P.data?`<img class="pv" src="${P.data}" alt="">`:''}<input type="file" id="ph" accept="image/*">${P.st==='fail'?'<button class="btn full" id="rt">Retry upload</button>':''}</div>
@@ -140,7 +141,7 @@ function vDetail(){
     <button class="btn full" id="cm">Complete patient</button><p class="err" id="ce"></p>`}
   else if(o.status==='Assigned'&&!o.locked&&D.queue.includes(o))h+=`<button class="btn full" data-s="${esc(o.orderId)}">Start service</button>`;
   else if(o.status==='Collected')h+=`<div class="card ok">✓ Collected at ${esc(o.completedAt)} · ${esc(o.paymentMode||'—')} · ${esc(o.paymentStatus)}</div>`;
-  else h+='<p class="mut">🔒 Locked – finish the current / first patient first.</p>';
+  else h+=D.upcoming.includes(o)?`<p style="color:#b43c0c;font-weight:700">📅 Scheduled for ${esc(o.date)}. You can start this order on that day.</p>`:'<p class="mut">🔒 Locked – finish the current / first patient first.</p>';
   m.innerHTML=h;$('#bk').onclick=()=>{cur=null;P={};draw()};
   if(!prog)return;
   $('#ph').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{upPhoto(o.orderId,await fromFile(f,1200,.72))}catch(x){P.st='fail';P.msg='Could not read the photo.';draw()}};
