@@ -1,478 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0098da">
 <title>HS Field App</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAABVCAMAAAC2ExxlAAAAkFBMVEUAAABJyPXyWyTy9vXFFwezFwrsimfxdkyZ2eym7PWv3ezmtafoo42K1/D6rKz6dnZ29vY9yfPb2dnxsG92uPv/BAQA//+5dHSKVlz/dBFqsdTqxrdttrZ1kqqwsP/mlXe4Kioyuv+qqqrvnYMAf/9/f38AAP9+0+2xYxWxsWMftLR/AAB9d42dm6H//wD//6GY4WH+AAAAMHRSTlMA/v4S/v7r/KEFZWie1gUCA/xKBAMBAQP+Av5XA/8DtAMDA9MCAgGrAwMDAv/+AQS6ULylAAAEhUlEQVR42q1a2ZaiQAwNRAuUVRR7bB177559/v/vpgBHWQrI0vXQD30O5JrcmxRJAEbPew4YekkSIuxAejDdppnw2ROsveas4Qll77ir/2aip1dX+54XAuSSdxwAi+hozaPOvkWAcOa/I4PIBH5gYoSUb3/ltU+C9l98+4FfH4OwZXIH0PP6CJhU3F7tWwRHKDnPvr1j4vVPATmy+IfG91sIDvSncQ+hNzxr+JFzfNiy7/tBTKcintBlvxYD9R3ZAV98v4uATMUVuO1vPHJOKkuI/f55Qcg09jliyCAOBgCIYugmgMFBSkpKWwLoICBQ8TQQ4ICKs3n5bsQ+hYqn6d9PomLaE0DnWCo+sxKQm4pTRMjKCfs1Ee5Gn7UFOPHmzyQCLDH2p44pRuU4mgA4YnALoIfALQb8ATT7FkEBqz+zFYDpg/1unoBtMbwjSwAdBJG9KnATQJ+Ka9g/z1aAUQTHYRRY9msq/h0QgWq/jkJPCzuufQcV8UC1X/ugw4PzfAJwImjXpj9biH3yMfgTlfb7l5SMRMBbTmzVRmICcorhmpeZ9v0gugYBdzYBbST2rRjwgiAFOgH+B6FsiLg/kxOQmwhnlgBu5+GihEqAGxWCE7yV/SsYJQjNBQWFBOzk5ZIjgJsLsEqIOykBO1SU2PeD474KQKEJwAUBTwAtKQKi0gEN+N8i+9XtZMVPwQ4A919kAIIjPMGH1v8WAyxlAOoYePrzVWrfN6DJQTf7CzmAT3DA/VLsgE8BcP9F7gA/0Gqgtq8CoKbAr+VCbt8CSPQEVDjAckBvfyGnoB5ARUCNA+yVQAfA2tcwwPcjUNpXArBXEq0AtBEAJQHVEQBVBl4slyoH2OuAPA9UAqgAaBwQ20tpqCPgQueAEsW1oLa/XCgd8Ci+j3xtBKB0QPV1iAoB6LKg/TasP4xCmQDqo3LAAzazJJQKoNLAQhUAbFqj/Fvx74aAqjpoFfC9aQ3s+Too4BIAuQNM+r85IPgysp6LAx0D2h2iFZcFBeAjRIEqC0ftHtmOJ4R1NTC4AwwUGqwzUGtExXFBiHVbyiKIxb//BR+x26IsGO2QV7z0JCGKjSIDdrv05Cb1bdyAP0HQFmrs/+23aYk02Hid3ujz1saB3ZhwtsotDQh9uqpBvesPZyLDrgCZeFQSDrrT9l2FYdpPx4Y1IVEAXd9lvDDEuMXRcVU4S8DcOSMDehgecHzihq/Tt6PEEsU9JPpGDoPBqYkfPk0iWI/Pqb4Rw2DmxtfjZWEzZb8OAwGBJeD3mZnruBjC6bE5HuaJYO3Pj67PTgSbcQK0BDmXFmPq+oArJRFm5pUagukKSNp+yPcOKpJm9lBOhcFewagbVUMxrIkrPDYMLyIBzlBxTV4hsrXBXaINb5Vp1UGQMFaY0J0WRyvABIIrFRPM3xgbUI8ONZAEOJBjeK0Ab6xH02FajIG/0YdWDB/NrgJ3E+65H4aYs0TVrk3VN4NkEw/L7hYXHmQrjavXeqIlebR9VzMI0pVKyHPhIuVNDYER7BJ+xsGqRBvzEOFMBfwHle5Q21DVB9QAAAAASUVORK5CYII=">
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f8fa;color:#17324D}
-button,input{font:inherit}
-button{cursor:pointer}
-.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:#fff}
-.login-box{width:min(420px,100%);background:#fff;border:1px solid #e3ebf0;border-radius:20px;padding:25px;box-shadow:0 10px 35px rgba(0,0,0,.07);text-align:center}
-.logo{width:100px;max-height:90px;object-fit:contain}
-.input{width:100%;padding:13px;border:1px solid #d5e0e6;border-radius:10px;margin-top:10px}
-.btn{border:0;border-radius:10px;padding:12px 15px;font-weight:700}
-.btn-primary{background:#0098DA;color:#fff}
-.btn-light{background:#fff;border:1px solid #d9e3e8;color:#17324D}
-.app{display:none;min-height:100vh}
-.header{background:#fff;border-bottom:1px solid #e5edf1;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
-.profile{display:flex;align-items:center;gap:10px}
-.profile img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#e9f5fa}
-.container{max-width:900px;margin:auto;padding:14px}
-.dashboard-card{background:#fff;border:1px solid #e3ebef;border-radius:16px;padding:18px;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.menu{background:#fff;border:1px solid #e2ebef;border-radius:16px;padding:20px;text-align:center;font-weight:800;box-shadow:0 3px 12px rgba(0,0,0,.04)}
-.stat{font-size:25px;font-weight:800;color:#0098DA}
-.card{background:#fff;border:1px solid #e1e9ed;border-radius:15px;padding:15px;margin:10px 0}
-.card.active{border-color:#0098DA}
-.card h3{font-size:18px;margin:0 0 8px}
-.meta{font-size:14px;line-height:1.7}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.actions .btn{flex:1;min-width:100px}
-.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf7fb;font-size:12px;font-weight:700}
-.back{margin-bottom:10px}
-video{width:100%;max-height:260px;border-radius:12px;background:#111}
-.hidden{display:none!important}
-.error{background:#fff1f2;color:#b91c1c;border:1px solid #fecdd3;padding:10px;border-radius:10px;margin-top:10px}
-.success{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;padding:10px;border-radius:10px;margin-top:10px}
-.empty{text-align:center;color:#687983;padding:35px}
-@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.actions .btn{min-width:90px}.container{padding:10px}}
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f8fc;color:#17324d;padding-bottom:76px}
+.ctr{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}.box{width:min(420px,100%);background:#fff;border:1px solid #e3ebf0;border-radius:18px;padding:22px;text-align:center;box-shadow:0 8px 28px #0001}
+.lg{width:90px}input:not([type=checkbox]):not([type=radio]){width:100%;padding:12px;border:1px solid #d5e0e6;border-radius:10px;margin-top:10px;font:inherit;font-size:16px}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 14px;font:inherit;font-weight:700;background:#0098da;color:#fff;cursor:pointer;text-decoration:none;text-align:center}
+.btn.lt{background:#fff;color:#17324d;border:1px solid #d9e3e8}.btn.sm{padding:7px 10px;font-size:.85rem}.btn:disabled{opacity:.6}.box .btn,.full{width:100%;margin-top:12px}
+.mut{color:#6b7780}.sm{font-size:.82rem}.err{color:#c62828}.ok{color:#1b7a3a}
+header{background:#fff;border-bottom:1px solid #e5edf1;padding:8px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}header div{flex:1}
+.av{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#e9f5fa}.avb{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#e9f5fa}
+.sync{max-width:760px;margin:0 auto;padding:6px 14px;font-size:.8rem;color:#6b7780}.lnk{border:0;background:none;color:#0098da;font:inherit;font-weight:700;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:0 12px}.card{background:#fff;border:1px solid #e1e9ed;border-radius:14px;padding:14px;margin:10px 0}.card.act{border:2px solid #0098da}.card h3{margin:0}
+.row{display:flex;align-items:center;gap:12px}.sb{justify-content:space-between}.meta{line-height:1.8;margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}.tile{background:#fff;border:1px solid #e1e9ed;border-radius:12px;padding:12px}.tile b{display:block;font-size:1.5rem;color:#0098da}.tile small{color:#6b7780}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.acts .btn{flex:1;min-width:84px}
+.bd{padding:3px 9px;border-radius:99px;background:#e3f1fb;color:#075f8c;font-size:.75rem;font-weight:700;white-space:nowrap}.bd.ok{background:#e3f6e8;color:#1b6e34}.bd.w{background:#fff0e8;color:#b43c0c}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5edf1;display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;border:0;background:none;padding:14px 4px;font:inherit;font-weight:700;color:#6b7780}.tabs .on{color:#0098da;box-shadow:inset 0 3px #0098da}
+video{width:100%;border-radius:12px;background:#111;max-height:300px;margin-top:8px}.pv{width:100%;max-height:200px;object-fit:contain;margin:8px 0;border-radius:8px}
+.msg{text-align:center;color:#6b7780;padding:30px}.seg{display:flex;gap:18px;margin:8px 0}.chk{display:block;margin-top:10px}#qr{display:flex;justify-content:center;margin:10px 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:#17324d;color:#fff;padding:10px 16px;border-radius:10px;z-index:30;max-width:90vw}.toast.bad{background:#c62828}
 </style>
 </head>
 <body>
-
-<div id="login" class="login">
-  <div class="login-box">
-    <img src="https://hs0369.github.io/Health-Space/1000531193.png" class="logo" alt="Health Space">
-    <h2 style="margin:8px 0 2px">HS Field App</h2>
-    <div style="color:#6b7780;font-size:13px">Phlebotomist Login</div>
-
-    <input id="loginMobile" class="input" inputmode="numeric" maxlength="10" placeholder="Mobile Number">
-    <input id="loginPassword" class="input" type="password" placeholder="Password">
-
-    <button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="validateAndOpenCamera()">Login</button>
-    <div id="loginError"></div>
-  </div>
-</div>
-
-<div id="cameraBox" class="login hidden">
-  <div class="login-box">
-    <h3>Login Selfie</h3>
-    <p style="font-size:13px;color:#687983">Capture your selfie to continue.</p>
-    <video id="video" autoplay playsinline></video>
-    <button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="captureSelfie()">📸 Capture Selfie</button>
-    <button class="btn btn-light" style="width:100%;margin-top:8px" onclick="cancelCamera()">Back</button>
-    <div id="cameraError"></div>
-  </div>
-</div>
-
-<canvas id="canvas" class="hidden"></canvas>
-
-<div id="app" class="app">
-  <header class="header">
-    <div class="profile">
-      <img id="profilePhoto" src="https://hs0369.github.io/Health-Space/1000531193.png" alt="">
-      <div>
-        <b id="profileName">Phlebotomist</b>
-        <div style="font-size:12px;color:#71808a">Phlebotomist</div>
-      </div>
-    </div>
-    <button class="btn btn-light" onclick="logout()">Logout</button>
-  </header>
-
-  <div class="container">
-
-    <div id="dashboardScreen">
-      <div class="dashboard-card">
-        <div style="font-size:13px;color:#71808a">Today's / Assigned Collection</div>
-        <div class="stat" id="totalCollection">₹0</div>
-        <div id="syncStatus" style="font-size:12px;color:#71808a;margin-top:3px">Syncing...</div>
-      </div>
-
-      <div class="grid">
-        <div class="menu" onclick="openPatients()">👥<br>Assigned Orders</div>
-        <div class="menu" onclick="openCollected()">✓<br>Collected</div>
-        <div class="menu" onclick="refreshData()">↻<br>Refresh</div>
-        <div class="menu" onclick="logout()">⇥<br>Logout</div>
-      </div>
-    </div>
-
-    <div id="patientsScreen" class="hidden">
-      <button class="btn btn-light back" onclick="showDashboard()">← Back</button>
-      <h2 style="margin:5px 0">Assigned Orders</h2>
-      <div id="patientsList"></div>
-    </div>
-
-    <div id="detailScreen" class="hidden">
-      <button class="btn btn-light back" onclick="openPatients()">← Back</button>
-      <h2 style="margin:5px 0">Patient Details</h2>
-      <div id="detailBox"></div>
-    </div>
-
-    <div id="collectedScreen" class="hidden">
-      <button class="btn btn-light back" onclick="showDashboard()">← Back</button>
-      <h2 style="margin:5px 0">Collected</h2>
-      <div id="collectedList"></div>
-    </div>
-
-  </div>
-</div>
-
+<div id="v"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-const API='https://script.google.com/macros/s/AKfycbzDHuowRFqr63Pxnm4Lk_DWjT3oUZIDBqAAYnyGf1qu_UqF8RILKn1qYmXAWIVm7jvH/exec';
-const SESSION_HOURS=12;
+/* ===== CONFIG: same Apps Script Web App URL as the Patient and Admin apps ===== */
+const API='https://script.google.com/macros/s/AKfycbze0YahBu--60tTj1o2OrczXfZzL-EC56hRGWn6IAHy-U9t8-OS--yjbIzA7iy4L5uc/exec';
+const LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAABVCAMAAAC2ExxlAAAAkFBMVEUAAABJyPXyWyTy9vXFFwezFwrsimfxdkyZ2eym7PWv3ezmtafoo42K1/D6rKz6dnZ29vY9yfPb2dnxsG92uPv/BAQA//+5dHSKVlz/dBFqsdTqxrdttrZ1kqqwsP/mlXe4Kioyuv+qqqrvnYMAf/9/f38AAP9+0+2xYxWxsWMftLR/AAB9d42dm6H//wD//6GY4WH+AAAAMHRSTlMA/v4S/v7r/KEFZWie1gUCA/xKBAMBAQP+Av5XA/8DtAMDA9MCAgGrAwMDAv/+AQS6ULylAAAEhUlEQVR42q1a2ZaiQAwNRAuUVRR7bB177559/v/vpgBHWQrI0vXQD30O5JrcmxRJAEbPew4YekkSIuxAejDdppnw2ROsveas4Qll77ir/2aip1dX+54XAuSSdxwAi+hozaPOvkWAcOa/I4PIBH5gYoSUb3/ltU+C9l98+4FfH4OwZXIH0PP6CJhU3F7tWwRHKDnPvr1j4vVPATmy+IfG91sIDvSncQ+hNzxr+JFzfNiy7/tBTKcintBlvxYD9R3ZAV98v4uATMUVuO1vPHJOKkuI/f55Qcg09jliyCAOBgCIYugmgMFBSkpKWwLoICBQ8TQQ4ICKs3n5bsQ+hYqn6d9PomLaE0DnWCo+sxKQm4pTRMjKCfs1Ee5Gn7UFOPHmzyQCLDH2p44pRuU4mgA4YnALoIfALQb8ATT7FkEBqz+zFYDpg/1unoBtMbwjSwAdBJG9KnATQJ+Ka9g/z1aAUQTHYRRY9msq/h0QgWq/jkJPCzuufQcV8UC1X/ugw4PzfAJwImjXpj9biH3yMfgTlfb7l5SMRMBbTmzVRmICcorhmpeZ9v0gugYBdzYBbST2rRjwgiAFOgH+B6FsiLg/kxOQmwhnlgBu5+GihEqAGxWCE7yV/SsYJQjNBQWFBOzk5ZIjgJsLsEqIOykBO1SU2PeD474KQKEJwAUBTwAtKQKi0gEN+N8i+9XtZMVPwQ4A919kAIIjPMGH1v8WAyxlAOoYePrzVWrfN6DJQTf7CzmAT3DA/VLsgE8BcP9F7gA/0Gqgtq8CoKbAr+VCbt8CSPQEVDjAckBvfyGnoB5ARUCNA+yVQAfA2tcwwPcjUNpXArBXEq0AtBEAJQHVEQBVBl4slyoH2OuAPA9UAqgAaBwQ20tpqCPgQueAEsW1oLa/XCgd8Ci+j3xtBKB0QPV1iAoB6LKg/TasP4xCmQDqo3LAAzazJJQKoNLAQhUAbFqj/Fvx74aAqjpoFfC9aQ3s+Too4BIAuQNM+r85IPgysp6LAx0D2h2iFZcFBeAjRIEqC0ftHtmOJ4R1NTC4AwwUGqwzUGtExXFBiHVbyiKIxb//BR+x26IsGO2QV7z0JCGKjSIDdrv05Cb1bdyAP0HQFmrs/+23aYk02Hid3ujz1saB3ZhwtsotDQh9uqpBvesPZyLDrgCZeFQSDrrT9l2FYdpPx4Y1IVEAXd9lvDDEuMXRcVU4S8DcOSMDehgecHzihq/Tt6PEEsU9JPpGDoPBqYkfPk0iWI/Pqb4Rw2DmxtfjZWEzZb8OAwGBJeD3mZnruBjC6bE5HuaJYO3Pj67PTgSbcQK0BDmXFmPq+oArJRFm5pUagukKSNp+yPcOKpJm9lBOhcFewagbVUMxrIkrPDYMLyIBzlBxTV4hsrXBXaINb5Vp1UGQMFaY0J0WRyvABIIrFRPM3xgbUI8ONZAEOJBjeK0Ab6xH02FajIG/0YdWDB/NrgJ3E+65H4aYs0TVrk3VN4NkEw/L7hYXHmQrjavXeqIlebR9VzMI0pVKyHPhIuVNDYER7BJ+xsGqRBvzEOFMBfwHle5Q21DVB9QAAAAASUVORK5CYII=';
 
-let orders=[];
-let current=null;
-let cameraStream=null;
+const $=s=>document.querySelector(s),V=$('#v'),
+  esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+  inr=n=>'₹'+Number(n||0).toLocaleString('en-IN'), Er=(m,c)=>Object.assign(new Error(m),{code:c}),
+  istDay=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+let S=JSON.parse(localStorage.getItem('hsf')||'{}'),D=null,tab='home',cur=null,P={},cfg=null,stream=null,sync='';
+const save=()=>localStorage.setItem('hsf',JSON.stringify(S)),
+  stopCam=()=>{stream&&stream.getTracks().forEach(t=>t.stop());stream=null};
+function toast(m,bad){const t=document.createElement('div');t.className='toast'+(bad?' bad':'');t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),3800)}
 
-function esc(v){
- return String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[s]));
-}
-function money(v){return '₹'+Number(v||0).toLocaleString('en-IN')}
+async function api(action,data={}){
+  let r,j;
+  try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:S.tok,data})})}
+  catch(e){throw Er('Network problem. Check your internet and retry.','NET')}
+  try{j=await r.json()}catch(e){throw Er('Invalid server response. Check the Web App URL and that access is "Anyone".','BAD')}
+  if(!j.ok){
+    if(S.tok&&(j.code==='SESSION_EXPIRED'||j.code==='AUTH'||j.code==='FORBIDDEN'))logout(j.error);
+    else if(j.code==='ATTENDANCE'){S.att=0;save();vSelfie('Please take your attendance selfie.')}
+    throw Er(j.error,j.code)}
+  return j.data}
+function logout(m){stopCam();localStorage.removeItem('hsf');S={};D=null;cur=null;P={};cfg=null;vLogin(m||'')}
 
-function setScreen(id){
- ['dashboardScreen','patientsScreen','detailScreen','collectedScreen'].forEach(x=>document.getElementById(x).classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
-}
-function showDashboard(){setScreen('dashboardScreen')}
-function hideLogin(){document.getElementById('login').style.display='none'}
-function showLogin(){document.getElementById('login').style.display='flex';document.getElementById('app').style.display='none'}
+function vLogin(msg){
+  V.innerHTML=`<div class="ctr"><div class="box"><img class="lg" src="${LOGO}" alt="Health Space"><h2 style="margin:8px 0 2px">HS Field App</h2><p class="mut" style="margin:0">Phlebotomist Login</p>
+  <input id="m" inputmode="numeric" maxlength="10" placeholder="Registered mobile number" autocomplete="username"><input id="p" type="password" placeholder="Password" autocomplete="current-password">
+  <p class="err" id="e">${esc(msg)}</p><button class="btn" id="go">Login</button></div></div>`;
+  const go=$('#go'),e=$('#e');
+  go.onclick=async()=>{const m=$('#m').value.replace(/\D/g,'');
+    if(m.length!==10)return e.textContent='Enter your 10-digit registered mobile number.';
+    go.disabled=true;go.textContent='Checking…';e.textContent='';
+    try{const r=await api('fieldLogin',{mobile:m,password:$('#p').value});S={tok:r.token,exp:r.expiresAt,name:r.name,mobile:r.mobile,att:0};save();vSelfie()}
+    catch(x){e.textContent=x.message;go.disabled=false;go.textContent='Login'}}}
 
-function sessionValid(){
- const t=Number(localStorage.getItem('hs_login_time')||0);
- const m=localStorage.getItem('hs_mobile');
- return !!(t&&m&&(Date.now()-t)<SESSION_HOURS*60*60*1000);
-}
+function jpeg(el,w,h,max,q){const k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(el,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}
+async function fromFile(f,max,q){const i=new Image();i.src=URL.createObjectURL(f);await i.decode();return jpeg(i,i.naturalWidth,i.naturalHeight,max,q)}
 
-function apiJsonp(action, params={}) {
- return new Promise((resolve,reject)=>{
-   const cb='hsf_cb_'+Date.now()+'_'+Math.floor(Math.random()*100000);
-   const script=document.createElement('script');
-   const q=new URLSearchParams({action,...params,callback:cb,_:Date.now()});
-   let done=false;
-   const timer=setTimeout(()=>finish(new Error('API request timed out')),15000);
-   function finish(err,data){
-     if(done)return; done=true; clearTimeout(timer);
-     try{delete window[cb]}catch(e){window[cb]=undefined}
-     if(script.parentNode)script.parentNode.removeChild(script);
-     err?reject(err):resolve(data);
-   }
-   window[cb]=(data)=>{
-     if(!data || data.status==='error') return finish(new Error((data&&data.message)||'API error'));
-     finish(null,data);
-   };
-   script.onerror=()=>finish(new Error('Failed to load API resource'));
-   script.src=API+'?'+q.toString();
-   document.body.appendChild(script);
- });
-}
+async function vSelfie(msg){
+  V.innerHTML=`<div class="ctr"><div class="box"><h3 style="margin:0">Attendance selfie</h3><p class="mut">Take a clear selfie to continue.</p><video id="vd" autoplay playsinline muted></video>
+  <button class="btn" id="cap">📸 Capture selfie</button><div id="alt" hidden><p class="mut sm">Camera not available? Use your phone camera:</p><input type="file" id="ff" accept="image/*" capture="user"></div>
+  <p class="err" id="e">${esc(msg)}</p><button class="btn lt" id="bk">Back</button></div></div>`;
+  const e=$('#e'),send=async(big,small)=>{e.textContent='Saving attendance…';
+    try{const r=await api('fieldAttendance',{image:big});stopCam();S.tok=r.token;S.att=1;S.loginAt=r.loginTime;S.selfie=small;save();enter()}
+    catch(x){e.textContent=x.message}};
+  $('#bk').onclick=()=>logout();
+  $('#ff').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const i=new Image();i.src=URL.createObjectURL(f);await i.decode();send(jpeg(i,i.naturalWidth,i.naturalHeight,480,.75),jpeg(i,i.naturalWidth,i.naturalHeight,120,.7))}catch(x){e.textContent='Could not read the photo. Try again.'}};
+  $('#cap').onclick=()=>{const v=$('#vd');if(!v.videoWidth)return e.textContent='Camera is not ready yet. Wait a moment.';send(jpeg(v,v.videoWidth,v.videoHeight,480,.75),jpeg(v,v.videoWidth,v.videoHeight,120,.7))};
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});$('#vd').srcObject=stream}
+  catch(x){$('#alt').hidden=false;$('#cap').hidden=true;e.textContent='Camera permission denied or unavailable.'}}
 
-async function apiGet(){
- return apiJsonp('getOrders',{mobile:localStorage.getItem('hs_mobile')});
-}
+function shell(){
+  V.innerHTML=`<header><img class="av" src="${S.selfie||LOGO}" alt=""><div><b>${esc(S.name)}</b><div class="mut sm">${esc(S.mobile)}</div></div><button class="btn lt sm" id="lo">Logout</button></header>
+  <div class="sync" id="sy"></div><main id="mn"></main><nav class="tabs"><button data-t="home">🏠 Home</button><button data-t="orders">👥 Orders</button><button data-t="col">✓ Collected</button></nav>`;
+  $('#lo').onclick=()=>confirm('Logout from this device?')&&logout();
+  $('.tabs').onclick=e=>{const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;cur=null;draw()}}}
+async function enter(){tab='home';cur=null;D=null;shell();api('config').then(c=>cfg=c).catch(()=>{});await load()}
+async function load(){
+  try{D=await api('fieldOrders');sync='Synced '+D.serverTime.slice(11,16)+' IST'}catch(x){sync='⚠ Sync failed: '+x.message}
+  if(S.tok&&$('#mn'))draw()}
 
-async function loginAfterSelfie(){
- const m=document.getElementById('loginMobile').value.replace(/\D/g,'');
- const p=document.getElementById('loginPassword').value;
+function draw(){
+  $('#sy').innerHTML=esc(sync)+' <button class="lnk" id="rf">Refresh</button>';$('#rf').onclick=()=>load();
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===(cur?'orders':tab)));
+  const m=$('#mn');m.onclick=e=>{const d=e.target.closest('[data-d]'),s=e.target.closest('[data-s]');if(d){cur=d.dataset.d;P={};draw()}if(s)start(s.dataset.s,s)};
+  if(!D){m.innerHTML=sync.startsWith('⚠')?'<p class="msg err">Could not load your orders. Tap Refresh to retry.</p>':'<p class="msg">Loading…</p>';return}
+  cur?vDetail():({home:vHome,orders:vOrders,col:vCol})[tab]()}
 
- try{
-   const j=await apiJsonp('getPhlebo',{mobile:m,password:p});
-   if(j.status!=='success') throw new Error(j.message||'Login failed');
+function vHome(){const s=D.stats,dt=new Date().toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('#mn').innerHTML=`<div class="card"><div class="row"><img class="avb" src="${S.selfie||LOGO}" alt=""><div><h3>${esc(S.name)}</h3><div class="mut">${esc(S.mobile)}</div><div class="mut sm">Login time: ${esc((S.loginAt||'').slice(11,16))} IST</div></div></div><div class="mut sm" style="margin-top:8px">${dt}</div></div>
+  <div class="tiles">${[['Assigned orders',s.assigned],['Pending',s.pending],['In progress',s.inProgress],['Collected',s.collected],['Total collection',inr(s.collectionAmount)]].map(x=>`<div class="tile"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div>
+  <button class="btn full" id="g1">View assigned orders</button>`;
+  $('#g1').onclick=()=>{tab='orders';draw()}}
 
-   localStorage.setItem('hs_mobile',m);
-   localStorage.setItem('hs_name',j.phlebo.name||'Phlebotomist');
-   localStorage.setItem('hs_photo_url',j.phlebo.photoUrl||'');
-   localStorage.setItem('hs_login_time',Date.now());
+const maps=o=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([o.address,o.landmark,o.pincode,'Nashik'].filter(Boolean).join(', '));
+const info=o=>`<div class="meta">📱 ${esc(o.mobile)}<br>📍 ${esc(o.address)}${o.landmark?', '+esc(o.landmark):''} – ${esc(o.pincode)}<br>🧪 ${esc(o.package)} · <b>${inr(o.amount)}</b><br>📅 ${esc(o.date)} · 🕒 ${esc(o.slot)}<br>💳 <span class="bd ${o.paymentStatus==='Paid'?'ok':'w'}">${esc(o.paymentStatus)}</span></div>`;
+const card=(o,up)=>`<div class="card${!o.locked&&!up?' act':''}"><div class="row sb"><h3>${esc(o.name)}</h3><span class="bd">${esc(o.status)}</span></div>${info(o)}
+  <div class="acts"><a class="btn lt" href="tel:${esc(o.mobile)}">📞 Call</a><a class="btn lt" target="_blank" rel="noopener" href="${maps(o)}">🗺 Map</a><button class="btn lt" data-d="${esc(o.orderId)}">Details</button>
+  ${o.status==='In Progress'?`<button class="btn" data-d="${esc(o.orderId)}">Complete</button>`:(!o.locked&&!up&&o.status==='Assigned'?`<button class="btn" data-s="${esc(o.orderId)}">Start</button>`:'')}</div>
+  ${up?'<p class="mut sm">Scheduled for a later date.</p>':o.locked?'<p class="mut sm">🔒 Locked – finish the current / first patient first.</p>':''}</div>`;
+function vOrders(){const q=D.queue,u=D.upcoming;
+  $('#mn').innerHTML=(q.length?q.map(o=>card(o)).join(''):'<p class="msg">No orders due right now.</p>')+(u.length?'<h4>Upcoming</h4>'+u.map(o=>card(o,1)).join(''):'')}
 
-   stopCamera();
-   document.getElementById('cameraBox').classList.add('hidden');
-   document.getElementById('app').style.display='block';
-   hideLogin();
+async function start(id,b){b.disabled=true;b.textContent='Starting…';
+  try{await api('fieldStart',{orderId:id});toast('Order started')}catch(x){toast(x.message,1)}
+  await load();if(D&&D.queue.some(o=>o.orderId===id&&o.status==='In Progress')){cur=id;P={};draw()}}
 
-   applyProfile();
-   await refreshData();
- }catch(e){
-   document.getElementById('cameraError').innerHTML='<div class="error">'+esc(e.message)+'</div>';
- }
-}
+const upiLink=o=>`upi://pay?pa=${cfg.UpiId}&pn=${encodeURIComponent(cfg.UpiName)}&am=${o.amount}&cu=INR&tn=${encodeURIComponent('Order '+o.orderId)}`;
+async function upPhoto(id,data){P.st='up';P.data=data;P.ok=0;draw();
+  try{await api('fieldPhoto',{orderId:id,image:data});P.st='ok';P.ok=1;await load()}catch(x){P.st='fail';P.msg=x.message}
+  if(S.tok)draw()}
 
-async function validateAndOpenCamera(){
- const m=document.getElementById('loginMobile').value.replace(/\D/g,'');
- const p=document.getElementById('loginPassword').value;
- if(m.length!==10){document.getElementById('loginError').innerHTML='<div class="error">Enter valid 10 digit mobile.</div>';return}
- if(p!=='12345'){document.getElementById('loginError').innerHTML='<div class="error">Wrong password.</div>';return}
+function vDetail(){
+  const o=[...D.queue,...D.upcoming,...D.collected].find(x=>x.orderId===cur);if(!o){cur=null;return draw()}
+  const prog=o.status==='In Progress',need=!['Paid','Pending Verification'].includes(o.paymentStatus),has=!!o.imageUrl||P.ok,pm=P.pm||'Cash',m=$('#mn');
+  let h=`<button class="btn lt sm" id="bk">← Back</button><div class="card"><div class="row sb"><h3>${esc(o.name)}</h3><span class="bd">${esc(o.status)}</span></div>${info(o)}
+    <div class="acts"><a class="btn lt" href="tel:${esc(o.mobile)}">📞 Call</a><a class="btn lt" target="_blank" rel="noopener" href="${maps(o)}">🗺 Open in Maps</a></div></div>`;
+  if(prog){
+    h+=`<div class="card"><b>1. Tube / sample photo</b><p class="sm ${P.st==='fail'?'err':has?'ok':'mut'}">${P.st==='up'?'Uploading…':P.st==='fail'?'Upload failed: '+esc(P.msg):has?'Photo uploaded ✓':'Not uploaded yet'}</p>
+      ${P.data?`<img class="pv" src="${P.data}" alt="">`:''}<input type="file" id="ph" accept="image/*">${P.st==='fail'?'<button class="btn full" id="rt">Retry upload</button>':''}</div>
+    <div class="card"><b>2. Payment · ${inr(o.amount)}</b>${need?`<div class="seg"><label><input type="radio" name="pm" value="Cash"${pm==='Cash'?' checked':''}> Cash</label><label><input type="radio" name="pm" value="UPI"${pm==='UPI'?' checked':''}> UPI</label></div>
+      <div id="up" ${pm==='UPI'?'':'hidden'}><div id="qr"></div><p class="mut sm c" style="text-align:center">UPI ID: ${esc(cfg?cfg.UpiId:'(loading)')}</p><input id="ut" inputmode="numeric" maxlength="12" placeholder="12-digit UTR" value="${esc(P.ut||'')}"></div>
+      <label class="chk"><input type="checkbox" id="fu"${P.fu?' checked':''}> I have collected the full amount ${inr(o.amount)}</label>`
+      :`<p class="ok">Already paid online (${esc(o.paymentStatus)}). Nothing to collect.</p>`}</div>
+    <button class="btn full" id="cm">Complete patient</button><p class="err" id="ce"></p>`}
+  else if(o.status==='Assigned'&&!o.locked&&D.queue.includes(o))h+=`<button class="btn full" data-s="${esc(o.orderId)}">Start service</button>`;
+  else if(o.status==='Collected')h+=`<div class="card ok">✓ Collected at ${esc(o.completedAt)} · ${esc(o.paymentMode||'—')} · ${esc(o.paymentStatus)}</div>`;
+  else h+='<p class="mut">🔒 Locked – finish the current / first patient first.</p>';
+  m.innerHTML=h;$('#bk').onclick=()=>{cur=null;P={};draw()};
+  if(!prog)return;
+  $('#ph').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{upPhoto(o.orderId,await fromFile(f,1200,.72))}catch(x){P.st='fail';P.msg='Could not read the photo.';draw()}};
+  const rt=$('#rt');if(rt)rt.onclick=()=>upPhoto(o.orderId,P.data);
+  if(need){
+    const showQR=()=>{const q=$('#qr');if(q&&!q.firstChild&&window.QRCode&&cfg)new QRCode(q,{text:upiLink(o),width:180,height:180})};
+    document.querySelectorAll('[name=pm]').forEach(r=>r.onchange=()=>{P.pm=r.value;$('#up').hidden=r.value!=='UPI';showQR()});
+    if(pm==='UPI')showQR();
+    $('#ut').oninput=e=>P.ut=e.target.value;$('#fu').onchange=e=>P.fu=e.target.checked}
+  $('#cm').onclick=async()=>{const e=$('#ce');e.textContent='';
+    if(!has)return e.textContent='Upload the tube/sample photo first.';
+    const d={orderId:o.orderId};
+    if(need){if(!P.fu)return e.textContent='Please confirm the full amount was collected.';const mode=P.pm||'Cash';d.paymentMode=mode;d.amount=o.amount;
+      if(mode==='UPI'){d.utr=(P.ut||'').replace(/\s/g,'');if(!/^\d{12}$/.test(d.utr))return e.textContent='Enter the 12-digit UTR number.'}}
+    if(!confirm('Complete this patient?'))return;
+    const b=$('#cm');b.disabled=true;b.textContent='Completing…';
+    try{await api('fieldComplete',d);toast('Order completed ✓');cur=null;P={};tab='col';await load()}
+    catch(x){if(S.tok){e.textContent=x.message+(x.code==='NET'||x.code==='BAD'?' Tap Complete again – it is safe.':'');b.disabled=false;b.textContent='Complete patient'}}}}
 
- try{
-   const j=await apiJsonp('getPhlebo',{mobile:m,password:p});
-   if(j.status!=='success') throw new Error(j.message||'Phlebotomist not found');
+function vCol(){const c=D.collected,t=istDay(),td=c.filter(o=>o.completedAt.slice(0,10)===t),sum=f=>td.filter(f).reduce((a,o)=>a+o.amount,0);
+  $('#mn').innerHTML=`<div class="card"><b>Today’s summary</b><div class="tiles">${[['Collected',td.length],['Total value',inr(sum(()=>1))],['Cash',inr(sum(o=>o.paymentMode==='Cash'))],['UPI / online',inr(sum(o=>o.paymentMode!=='Cash'))]].map(x=>`<div class="tile"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div></div>`
+  +(c.length?c.map(o=>`<div class="card" data-d="${esc(o.orderId)}"><div class="row sb"><h3>${esc(o.name)}</h3><span class="bd ok">Collected</span></div><div class="meta">🧪 ${esc(o.package)}<br><b>${inr(o.amount)}</b> · ${esc(o.paymentMode||'—')} · ${esc(o.paymentStatus)}<br>📅 ${esc(o.completedAt.slice(0,10))} · 🕒 ${esc(o.completedAt.slice(11,16))}</div></div>`).join(''):'<p class="msg">No collected orders in this session yet.</p>')}
 
-   localStorage.setItem('pending_name',j.phlebo.name||'Phlebotomist');
-   localStorage.setItem('pending_photo_url',j.phlebo.photoUrl||'');
-
-   document.getElementById('login').style.display='none';
-   document.getElementById('cameraBox').classList.remove('hidden');
-
-   try{
-     cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
-     document.getElementById('video').srcObject=cameraStream;
-   }catch(err){
-     document.getElementById('cameraError').innerHTML='<div class="error">Camera permission is required. Please allow camera access and try again.</div>';
-   }
- }catch(e){
-   document.getElementById('loginError').innerHTML='<div class="error">'+esc(e.message)+'</div>';
- }
-}
-
-function captureSelfie(){
- const video=document.getElementById('video');
- const canvas=document.getElementById('canvas');
-
- if(!video.videoWidth){
-   document.getElementById('cameraError').innerHTML='<div class="error">Camera is not ready. Please wait a moment and try again.</div>';
-   return;
- }
-
- canvas.width=480;
- canvas.height=Math.round(video.videoHeight*(480/video.videoWidth));
- canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
- localStorage.setItem('hs_selfie',canvas.toDataURL('image/jpeg',0.75));
-
- loginAfterSelfie();
-}
-
-function cancelCamera(){
- stopCamera();
- document.getElementById('cameraBox').classList.add('hidden');
- document.getElementById('login').style.display='flex';
-}
-
-function stopCamera(){
- if(cameraStream){
-   cameraStream.getTracks().forEach(t=>t.stop());
-   cameraStream=null;
- }
- const v=document.getElementById('video');
- if(v)v.srcObject=null;
-}
-
-function applyProfile(){
- document.getElementById('profileName').textContent=localStorage.getItem('hs_name')||'Phlebotomist';
- const selfie=localStorage.getItem('hs_selfie');
- const savedUrl=localStorage.getItem('hs_photo_url');
- document.getElementById('profilePhoto').src=selfie||savedUrl||'1000531193.png';
-}
-
-async function refreshData(){
- document.getElementById('syncStatus').textContent='Syncing orders...';
- try{
-   const j=await apiGet();
-   orders=j.orders||[];
-   document.getElementById('totalCollection').textContent=money(j.collectionTotal||0);
-   document.getElementById('syncStatus').textContent='Synced • '+new Date().toLocaleTimeString('en-IN');
-   renderPatients();
-   renderCollected();
-   return true;
- }catch(e){
-   document.getElementById('syncStatus').textContent='Failed to sync orders';
-   if(document.getElementById('patientsScreen').classList.contains('hidden')===false){
-     document.getElementById('patientsList').innerHTML='<div class="error">'+esc(e.message)+'</div>';
-   }
-   return false;
- }
-}
-
-function firstPending(){
- return orders.find(o=>!/(collected|completed)/i.test(o.status));
-}
-
-function renderPatients(){
- const box=document.getElementById('patientsList');
- const pending=orders.filter(o=>!/(collected|completed)/i.test(o.status));
-
- if(!pending.length){
-   box.innerHTML='<div class="empty">No pending assigned orders.</div>';
-   return;
- }
-
- const first=firstPending();
-
- box.innerHTML=pending.map((o)=>{
-   const isFirst=o.row===first.row;
-   const canStart=isFirst && !/started/i.test(o.status);
-   const started=/started/i.test(o.status);
-
-   return `<div class="card ${isFirst?'active':''}">
-     <h3>${esc(o.patientName)}</h3>
-     <div class="meta">
-       📅 ${esc(o.bookingDate||'')}<br>
-       🕒 ${esc(o.time||'')}<br>
-       🧪 ${esc(o.testName||o.package||'')}<br>
-       ₹${Number(o.amount||0).toLocaleString('en-IN')}<br>
-       📍 ${esc(o.address||'')}
-     </div>
-     <div style="margin-top:8px"><span class="status">${esc(o.status||'Pending')}</span></div>
-     <div class="actions">
-       <button class="btn btn-light" onclick="event.stopPropagation();location.href='tel:${esc(o.mobile)}'">📞 Call</button>
-       <button class="btn btn-light" onclick="event.stopPropagation();window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('${esc(o.address||'')}'),'_blank')">📍 Map</button>
-       <button class="btn btn-primary" onclick="openDetail(${o.row})">${started?'Open':'View'}</button>
-       ${canStart?`<button class="btn btn-primary" onclick="startOrder(${o.row})">Start</button>`:''}
-     </div>
-     ${!isFirst?'<div class="small" style="margin-top:9px;color:#7b8790">Complete the first patient before starting this order.</div>':''}
-   </div>`;
- }).join('');
-}
-
-function renderCollected(){
- const box=document.getElementById('collectedList');
- const arr=orders.filter(o=>/(collected|completed)/i.test(o.status));
- if(!arr.length){box.innerHTML='<div class="empty">No collected patients yet.</div>';return}
- box.innerHTML=arr.map(o=>`<div class="card">
-   <h3>${esc(o.patientName)}</h3>
-   <div class="meta">
-     🧪 ${esc(o.testName||o.package||'')}<br>
-     ₹${Number(o.amount||0).toLocaleString('en-IN')}<br>
-     📅 ${esc(o.bookingDate||'')} • 🕒 ${esc(o.time||'')}
-   </div>
-   <div style="margin-top:8px"><span class="status">Collected</span></div>
- </div>`).join('');
-}
-
-function openPatients(){
- setScreen('patientsScreen');
- renderPatients();
-}
-function openCollected(){
- setScreen('collectedScreen');
- renderCollected();
-}
-function openDetail(row){
- current=orders.find(o=>Number(o.row)===Number(row));
- if(!current){alert('Order not found. Please refresh.');return}
- setScreen('detailScreen');
- renderDetail();
-}
-
-function renderDetail(){
- const o=current;
- const started=/started/i.test(o.status);
- const completed=/(collected|completed)/i.test(o.status);
-
- document.getElementById('detailBox').innerHTML=`
- <div class="card">
-   <h3>${esc(o.patientName)}</h3>
-   <div class="meta">
-     📱 ${esc(o.mobile)}<br>
-     📅 ${esc(o.bookingDate||'')}<br>
-     🕒 ${esc(o.time||'')}<br>
-     🧪 ${esc(o.testName||o.package||'')}<br>
-     💰 Total: ₹${Number(o.amount||0).toLocaleString('en-IN')}<br>
-     💳 Payment: ${esc(o.paymentStatus||'Pending')}<br>
-     📍 ${esc(o.address||'')}
-   </div>
- </div>
-
- <div class="card">
-   <b>Service Status</b>
-   <div style="margin-top:8px"><span class="status">${esc(o.status||'Pending')}</span></div>
-
-   <div class="actions">
-     ${!started&&!completed?`<button class="btn btn-primary" onclick="startOrder(${o.row})">Start Service</button>`:''}
-     ${started&&!completed?`<button class="btn btn-primary" onclick="completeOrder(${o.row})">Complete Patient</button>`:''}
-   </div>
- </div>
-
- <div class="card">
-   <b>Tube Photo</b>
-   ${o.imageUrl?`<div class="success">Photo uploaded ✓</div><a href="${esc(o.imageUrl)}" target="_blank">View uploaded photo</a>`:''}
-   <input id="tubePhoto" class="input" type="file" accept="image/*" capture="environment">
-   <button class="btn btn-primary" style="width:100%;margin-top:9px" onclick="uploadTubePhoto()">Upload Tubes Photo</button>
- </div>`;
-}
-
-async function post(data){
- if(data.action==='upload'){
-   const r=await fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:new URLSearchParams(data)});
-   // no-cors intentionally returns an opaque response. We verify by syncing again.
-   return {status:'success',message:'Upload sent'};
- }
- return apiJsonp(data.action,data);
-}
-
-async function startOrder(row){
- try{
-   const j=await post({action:'start',row:row,mobile:localStorage.getItem('hs_mobile')});
-   alert(j.message);
-   await refreshData();
-   current=orders.find(o=>Number(o.row)===Number(row));
-   if(current){setScreen('detailScreen');renderDetail()}else{openPatients()}
- }catch(e){alert(e.message)}
-}
-
-async function uploadTubePhoto(){
- const file=document.getElementById('tubePhoto').files[0];
- if(!file){alert('Please select tube photo.');return}
- if(!current){return}
-
- const reader=new FileReader();
- reader.onload=async()=>{
-   try{
-     const img=reader.result.split(',');
-     const j=await post({
-       action:'upload',
-       row:current.row,
-       mobile:localStorage.getItem('hs_mobile'),
-       file:img[1],
-       mimeType:file.type||'image/jpeg',
-       filename:'HS_Tube_'+current.row+'_'+Date.now()+'.jpg'
-     });
-     alert(j.message);
-     await refreshData();
-     current=orders.find(o=>Number(o.row)===Number(current.row));
-     renderDetail();
-   }catch(e){alert(e.message)}
- };
- reader.readAsDataURL(file);
-}
-
-async function completeOrder(row){
- if(!confirm('Complete this patient?'))return;
- try{
-   const j=await post({action:'complete',row:row,mobile:localStorage.getItem('hs_mobile')});
-   alert(j.message);
-   await refreshData();
-   openCollected();
- }catch(e){alert(e.message)}
-}
-
-function logout(){
- stopCamera();
- ['hs_mobile','hs_name','hs_photo_url','hs_login_time','hs_selfie','pending_name','pending_photo_url'].forEach(k=>localStorage.removeItem(k));
- orders=[];
- showLogin();
-}
-
-async function boot(){
- if(sessionValid()){
-   document.getElementById('app').style.display='block';
-   hideLogin();
-   applyProfile();
-   await refreshData();
- }else{
-   showLogin();
- }
-}
-
-boot();
-setInterval(()=>{
- if(sessionValid() && document.getElementById('app').style.display!=='none'){
-   refreshData();
- }else if(!sessionValid() && localStorage.getItem('hs_mobile')){
-   logout();
- }
-},60000);
+setInterval(()=>{if(S.tok&&Date.now()>S.exp)logout('Session expired (12 hours). Please login again.')},30000);
+setInterval(()=>{if(S.tok&&S.att&&!cur&&!document.hidden)load()},60000);
+if(S.tok&&Date.now()<S.exp){S.att?enter():vSelfie()}else{localStorage.removeItem('hsf');S={};vLogin()}
 </script>
 </body>
 </html>
