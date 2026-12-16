@@ -109,7 +109,7 @@ function vHome(){const s=D.stats,dt=new Date().toLocaleDateString('en-IN',{timeZ
 
 const maps=o=>o.lat&&o.lng?`https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lng}&travelmode=driving`:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([o.landmark,o.address,o.pincode,'Nashik, Maharashtra, India'].filter(Boolean).join(', ')),
   mapLbl=o=>o.lat&&o.lng?'🧭 Navigate':'🗺 Map';
-const info=o=>`<div class="meta">📱 ${esc(o.mobile)}<br>📍 ${esc(o.address)}${o.landmark?', '+esc(o.landmark):''} – ${esc(o.pincode)}${o.lat&&o.lng?' <span class="bd ok">exact location</span>':''}<br>🧪 ${esc(o.package)} · <b>${inr(o.amount)}</b><br>📅 ${esc(o.date)} · 🕒 ${esc(o.slot)}<br>💳 <span class="bd ${o.paymentStatus==='Paid'?'ok':'w'}">${esc(o.paymentStatus)}</span></div>`;
+const info=o=>`<div class="meta">📱 ${esc(o.mobile)}<br>📍 ${esc(o.address)}${o.landmark?', '+esc(o.landmark):''} – ${esc(o.pincode)}${o.lat&&o.lng?' <span class="bd ok">exact location</span>':''}<br>🧪 ${esc(o.package)} · <b>${o.amount>0?inr(o.amount):'Price to be confirmed'}</b>${o.tests?`<br>📝 ${esc(o.tests)}`:''}${o.hasRx?'<br>📄 Prescription attached':''}<br>📅 ${esc(o.date)} · 🕒 ${esc(o.slot)}<br>💳 <span class="bd ${o.paymentStatus==='Paid'?'ok':'w'}">${esc(o.paymentStatus)}</span></div>`;
 const card=(o,up)=>`<div class="card${!o.locked&&!up?' act':''}"><div class="row sb"><h3>${esc(o.name)}</h3><span class="bd">${esc(o.status)}</span></div>${info(o)}
   <div class="acts"><a class="btn lt" href="tel:${esc(o.mobile)}">📞 Call</a><a class="btn lt" target="_blank" rel="noopener" href="${maps(o)}">${mapLbl(o)}</a><button class="btn lt" data-d="${esc(o.orderId)}">Details</button>
   ${o.status==='In Progress'?`<button class="btn" data-d="${esc(o.orderId)}">Complete</button>`:(!o.locked&&!up&&o.status==='Assigned'?`<button class="btn" data-s="${esc(o.orderId)}">Start</button>`:'')}</div>
@@ -134,7 +134,7 @@ function vDetail(){
   if(prog){
     h+=`<div class="card"><b>1. Tube / sample photo</b><p class="sm ${P.st==='fail'?'err':has?'ok':'mut'}">${P.st==='up'?'Uploading…':P.st==='fail'?'Upload failed: '+esc(P.msg):has?'Photo uploaded ✓':'Not uploaded yet'}</p>
       ${P.data?`<img class="pv" src="${P.data}" alt="">`:''}<input type="file" id="ph" accept="image/*">${P.st==='fail'?'<button class="btn full" id="rt">Retry upload</button>':''}</div>
-    <div class="card"><b>2. Payment · ${inr(o.amount)}</b>${need?`<div class="seg"><label><input type="radio" name="pm" value="Cash"${pm==='Cash'?' checked':''}> Cash</label><label><input type="radio" name="pm" value="UPI"${pm==='UPI'?' checked':''}> UPI</label></div>
+    <div class="card"><b>2. Payment · ${o.amount>0?inr(o.amount):'amount not set'}</b>${o.amount>0?'':'<p class="err sm">Admin has not set the price yet. Ask admin, then tap Refresh.</p>'}${need?`<div class="seg"><label><input type="radio" name="pm" value="Cash"${pm==='Cash'?' checked':''}> Cash</label><label><input type="radio" name="pm" value="UPI"${pm==='UPI'?' checked':''}> UPI</label></div>
       <div id="up" ${pm==='UPI'?'':'hidden'}><div id="qr"></div><p class="mut sm c" style="text-align:center">UPI ID: ${esc(cfg?cfg.UpiId:'(loading)')}</p><input id="ut" inputmode="numeric" maxlength="12" placeholder="12-digit UTR" value="${esc(P.ut||'')}"></div>
       <label class="chk"><input type="checkbox" id="fu"${P.fu?' checked':''}> I have collected the full amount ${inr(o.amount)}</label>`
       :`<p class="ok">Already paid online (${esc(o.paymentStatus)}). Nothing to collect.</p>`}</div>
@@ -152,6 +152,7 @@ function vDetail(){
     if(pm==='UPI')showQR();
     $('#ut').oninput=e=>P.ut=e.target.value;$('#fu').onchange=e=>P.fu=e.target.checked}
   $('#cm').onclick=async()=>{const e=$('#ce');e.textContent='';
+    if(o.amount<=0)return e.textContent='The amount is not set yet. Ask admin to set it, then tap Refresh.';
     if(!has)return e.textContent='Upload the tube/sample photo first.';
     const d={orderId:o.orderId};
     if(need){if(!P.fu)return e.textContent='Please confirm the full amount was collected.';const mode=P.pm||'Cash';d.paymentMode=mode;d.amount=o.amount;
