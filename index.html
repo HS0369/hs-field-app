@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0098da">
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <title>HS Field App</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAABVCAMAAAC2ExxlAAAAkFBMVEUAAABJyPXyWyTy9vXFFwezFwrsimfxdkyZ2eym7PWv3ezmtafoo42K1/D6rKz6dnZ29vY9yfPb2dnxsG92uPv/BAQA//+5dHSKVlz/dBFqsdTqxrdttrZ1kqqwsP/mlXe4Kioyuv+qqqrvnYMAf/9/f38AAP9+0+2xYxWxsWMftLR/AAB9d42dm6H//wD//6GY4WH+AAAAMHRSTlMA/v4S/v7r/KEFZWie1gUCA/xKBAMBAQP+Av5XA/8DtAMDA9MCAgGrAwMDAv/+AQS6ULylAAAEhUlEQVR42q1a2ZaiQAwNRAuUVRR7bB177559/v/vpgBHWQrI0vXQD30O5JrcmxRJAEbPew4YekkSIuxAejDdppnw2ROsveas4Qll77ir/2aip1dX+54XAuSSdxwAi+hozaPOvkWAcOa/I4PIBH5gYoSUb3/ltU+C9l98+4FfH4OwZXIH0PP6CJhU3F7tWwRHKDnPvr1j4vVPATmy+IfG91sIDvSncQ+hNzxr+JFzfNiy7/tBTKcintBlvxYD9R3ZAV98v4uATMUVuO1vPHJOKkuI/f55Qcg09jliyCAOBgCIYugmgMFBSkpKWwLoICBQ8TQQ4ICKs3n5bsQ+hYqn6d9PomLaE0DnWCo+sxKQm4pTRMjKCfs1Ee5Gn7UFOPHmzyQCLDH2p44pRuU4mgA4YnALoIfALQb8ATT7FkEBqz+zFYDpg/1unoBtMbwjSwAdBJG9KnATQJ+Ka9g/z1aAUQTHYRRY9msq/h0QgWq/jkJPCzuufQcV8UC1X/ugw4PzfAJwImjXpj9biH3yMfgTlfb7l5SMRMBbTmzVRmICcorhmpeZ9v0gugYBdzYBbST2rRjwgiAFOgH+B6FsiLg/kxOQmwhnlgBu5+GihEqAGxWCE7yV/SsYJQjNBQWFBOzk5ZIjgJsLsEqIOykBO1SU2PeD474KQKEJwAUBTwAtKQKi0gEN+N8i+9XtZMVPwQ4A919kAIIjPMGH1v8WAyxlAOoYePrzVWrfN6DJQTf7CzmAT3DA/VLsgE8BcP9F7gA/0Gqgtq8CoKbAr+VCbt8CSPQEVDjAckBvfyGnoB5ARUCNA+yVQAfA2tcwwPcjUNpXArBXEq0AtBEAJQHVEQBVBl4slyoH2OuAPA9UAqgAaBwQ20tpqCPgQueAEsW1oLa/XCgd8Ci+j3xtBKB0QPV1iAoB6LKg/TasP4xCmQDqo3LAAzazJJQKoNLAQhUAbFqj/Fvx74aAqjpoFfC9aQ3s+Too4BIAuQNM+r85IPgysp6LAx0D2h2iFZcFBeAjRIEqC0ftHtmOJ4R1NTC4AwwUGqwzUGtExXFBiHVbyiKIxb//BR+x26IsGO2QV7z0JCGKjSIDdrv05Cb1bdyAP0HQFmrs/+23aYk02Hid3ujz1saB3ZhwtsotDQh9uqpBvesPZyLDrgCZeFQSDrrT9l2FYdpPx4Y1IVEAXd9lvDDEuMXRcVU4S8DcOSMDehgecHzihq/Tt6PEEsU9JPpGDoPBqYkfPk0iWI/Pqb4Rw2DmxtfjZWEzZb8OAwGBJeD3mZnruBjC6bE5HuaJYO3Pj67PTgSbcQK0BDmXFmPq+oArJRFm5pUagukKSNp+yPcOKpJm9lBOhcFewagbVUMxrIkrPDYMLyIBzlBxTV4hsrXBXaINb5Vp1UGQMFaY0J0WRyvABIIrFRPM3xgbUI8ONZAEOJBjeK0Ab6xH02FajIG/0YdWDB/NrgJ3E+65H4aYs0TVrk3VN4NkEw/L7hYXHmQrjavXeqIlebR9VzMI0pVKyHPhIuVNDYER7BJ+xsGqRBvzEOFMBfwHle5Q21DVB9QAAAAASUVORK5CYII=">
 <style>
@@ -123,19 +123,44 @@ async function start(id,b){b.disabled=true;b.textContent='Starting…';
   await load();if(D&&D.queue.some(o=>o.orderId===id&&o.status==='In Progress')){if(!cur)history.pushState({d:1},'');cur=id;P={};draw()}}
 
 const upiLink=o=>`upi://pay?pa=${cfg.UpiId}&pn=${encodeURIComponent(cfg.UpiName)}&am=${o.amount}&cu=INR&tn=${encodeURIComponent('Order '+o.orderId)}`;
-async function upPhoto(id,data){P.st='up';P.data=data;P.ok=0;draw();
-  try{await api('fieldPhoto',{orderId:id,image:data});P.st='ok';P.ok=1;await load()}catch(x){P.st='fail';P.msg=x.message}
+async function upPhoto(id,data,kind){const k=kind==='selfie'?'s':'t';P[k+'st']='up';P[k+'data']=data;P[k+'ok']=0;draw();
+  try{await api('fieldPhoto',{orderId:id,image:data,kind:kind||'tubes'});P[k+'st']='ok';P[k+'ok']=1;await load()}catch(x){P[k+'st']='fail';P[k+'msg']=x.message}
   if(S.tok)draw()}
+/* ---- tube barcode scanning: camera (BarcodeDetector) where the phone supports it, otherwise type the number ---- */
+let TB=null,SCAN=null;
+async function scanCamera(onCode){
+  if(!('BarcodeDetector' in window)){alert('Camera scanning is not supported on this phone. Type the barcode number instead.');return}
+  const dlg=document.createElement('div');dlg.style.cssText='position:fixed;inset:0;background:#000d;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px';
+  dlg.innerHTML='<video playsinline muted style="width:100%;max-width:420px;border-radius:12px"></video><p style="color:#fff;margin:0">Point the camera at the tube barcode</p><button class="btn lt">Cancel</button>';
+  document.body.appendChild(dlg);const v=dlg.querySelector('video');let stream,stop=false;
+  const end=()=>{stop=true;try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}dlg.remove()};
+  dlg.querySelector('button').onclick=end;
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});v.srcObject=stream;await v.play();
+    const det=new BarcodeDetector({formats:['code_128','code_39','ean_13','ean_8','qr_code','itf','codabar','upc_a','data_matrix']});
+    const tick=async()=>{if(stop)return;try{const r=await det.detect(v);if(r&&r[0]&&r[0].rawValue){end();return onCode(r[0].rawValue)}}catch(e){}setTimeout(tick,250)};tick()
+  }catch(e){end();alert('Could not open the camera. Type the barcode number instead.')}}
+async function addTube(o,code,tube){const e=$('#se');e.textContent='';
+  try{const r=await api('fieldScan',{orderId:o.orderId,code,tube});o.barcodes=r.tubes.map(x=>x.tube+':'+x.code).join(';');P.sc='';toast('Tube added ✓');await load();draw()}
+  catch(x){if(S.tok){e.textContent=x.message;if(navigator.vibrate)navigator.vibrate([200,80,200])}}}
 
 function vDetail(){
   const o=[...D.queue,...D.upcoming,...D.collected].find(x=>x.orderId===cur);if(!o){cur=null;return draw()}
-  const prog=o.status==='In Progress',need=!['Paid','Pending Verification'].includes(o.paymentStatus),has=!!o.imageUrl||P.ok,pm=P.pm||'Cash',m=$('#mn');
+  const prog=o.status==='In Progress',need=!['Paid','Pending Verification'].includes(o.paymentStatus),has=!!o.imageUrl||P.tok,hasS=!!o.hasSelfie||P.sok,tubes=(o.barcodes||'').split(';').filter(Boolean).map(x=>({tube:x.split(':')[0],code:x.slice(x.indexOf(':')+1)})),need2=(o.needTubes||[]).filter(t=>!tubes.some(x=>x.tube.toLowerCase()===t.toLowerCase())),pm=P.pm||'Cash',m=$('#mn');
   let h=`<button class="btn lt sm" id="bk">← Back</button><div class="card"><div class="row sb"><h3>${esc(o.name)}</h3><span class="bd">${esc(o.status)}</span></div>${info(o)}
     <div class="acts"><a class="btn lt" href="tel:${esc(o.mobile)}">📞 Call</a><a class="btn lt" target="_blank" rel="noopener" href="${maps(o)}">${mapLbl(o)}</a></div></div>`;
   if(prog){
-    h+=`<div class="card"><b>1. Tube / sample photo</b><p class="sm ${P.st==='fail'?'err':has?'ok':'mut'}">${P.st==='up'?'Uploading…':P.st==='fail'?'Upload failed: '+esc(P.msg):has?'Photo uploaded ✓':'Not uploaded yet'}</p>
-      ${P.data?`<img class="pv" src="${P.data}" alt="">`:''}<input type="file" id="ph" accept="image/*">${P.st==='fail'?'<button class="btn full" id="rt">Retry upload</button>':''}</div>
-    <div class="card"><b>2. Payment · ${o.amount>0?inr(o.amount):'amount not set'}</b>${o.amount>0?'':'<p class="err sm">Admin has not set the price yet. Ask admin, then tap Refresh.</p>'}${need?`<div class="seg"><label><input type="radio" name="pm" value="Cash"${pm==='Cash'?' checked':''}> Cash</label><label><input type="radio" name="pm" value="UPI"${pm==='UPI'?' checked':''}> UPI</label></div>
+    h+=`<div class="card"><b>1. Photo of the tubes</b><p class="sm ${P.tst==='fail'?'err':has?'ok':'mut'}">${P.tst==='up'?'Uploading…':P.tst==='fail'?'Upload failed: '+esc(P.tmsg):has?'Tubes photo uploaded ✓':'Not uploaded yet'}</p>
+      ${P.tdata?`<img class="pv" src="${P.tdata}" alt="">`:''}<input type="file" id="ph" accept="image/*" capture="environment">${P.tst==='fail'?'<button class="btn full" id="rt">Retry upload</button>':''}</div>
+    <div class="card"><b>2. Selfie with the patient</b><p class="sm mut">Both of you in the frame, gloves on. Admin reviews this for hygiene.</p><p class="sm ${P.sst==='fail'?'err':hasS?'ok':'mut'}">${P.sst==='up'?'Uploading…':P.sst==='fail'?'Upload failed: '+esc(P.smsg):hasS?'Selfie uploaded ✓':'Not uploaded yet'}</p>
+      ${P.sdata?`<img class="pv" src="${P.sdata}" alt="">`:''}<input type="file" id="sf" accept="image/*" capture="user">${P.sst==='fail'?'<button class="btn full" id="rs">Retry upload</button>':''}</div>
+    <div class="card"><b>3. Scan tube barcodes</b>${(o.needTubes||[]).length?`<p class="sm mut">Needed for this order: <b>${esc((o.needTubes||[]).join(', '))}</b></p>`:'<p class="sm mut">Scan every tube you collected.</p>'}
+      ${tubes.length?`<ul class="sm" style="margin:6px 0;padding-left:18px">${tubes.map(x=>`<li>✅ <b>${esc(x.tube)}</b> · ${esc(x.code)}</li>`).join('')}</ul>`:''}
+      ${need2.length?`<p class="err sm">Still missing: ${esc(need2.join(', '))}</p>`:''}
+      <select id="tt">${(TB||[]).map(t=>`<option value="${esc(t.tube)}"${(P.tt||need2[0])===t.tube?' selected':''}>${esc(t.tube)}${t.color?' ('+esc(t.color)+')':''}</option>`).join('')}</select>
+      <div class="acts"><button class="btn" id="sc">📷 Scan barcode</button></div>
+      <div class="row" style="gap:6px;margin-top:8px"><input id="sn" placeholder="or type barcode number" value="${esc(P.sc||'')}" style="flex:1"><button class="btn lt" id="sa">Add</button></div>
+      <p class="err sm" id="se"></p><p class="mut sm">A wrong or repeated barcode, or a wrong tube, is recorded as a mistake in your scorecard.</p></div>
+    <div class="card"><b>4. Payment · ${o.amount>0?inr(o.amount):'amount not set'}</b>${o.amount>0?'':'<p class="err sm">Admin has not set the price yet. Ask admin, then tap Refresh.</p>'}${need?`<div class="seg"><label><input type="radio" name="pm" value="Cash"${pm==='Cash'?' checked':''}> Cash</label><label><input type="radio" name="pm" value="UPI"${pm==='UPI'?' checked':''}> UPI</label></div>
       <div id="up" ${pm==='UPI'?'':'hidden'}><div id="qr"></div><p class="mut sm c" style="text-align:center">UPI ID: ${esc(cfg?cfg.UpiId:'(loading)')}</p><input id="ut" inputmode="numeric" maxlength="12" placeholder="12-digit UTR" value="${esc(P.ut||'')}"></div>
       <label class="chk"><input type="checkbox" id="fu"${P.fu?' checked':''}> I have collected the full amount ${inr(o.amount)}</label>`
       :`<p class="ok">Already paid online (${esc(o.paymentStatus)}). Nothing to collect.</p>`}</div>
@@ -145,8 +170,13 @@ function vDetail(){
   else h+=D.upcoming.includes(o)?`<p style="color:#b43c0c;font-weight:700">📅 Scheduled for ${esc(o.date)}. You can start this order on that day.</p>`:'<p class="mut">🔒 Locked – finish the current / first patient first.</p>';
   m.innerHTML=h;$('#bk').onclick=()=>{if(history.state&&history.state.d)history.back();else{cur=null;P={};draw()}};
   if(!prog)return;
-  $('#ph').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{upPhoto(o.orderId,await fromFile(f,1200,.72))}catch(x){P.st='fail';P.msg='Could not read the photo.';draw()}};
-  const rt=$('#rt');if(rt)rt.onclick=()=>upPhoto(o.orderId,P.data);
+  $('#ph').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{upPhoto(o.orderId,await fromFile(f,1200,.72),'tubes')}catch(x){P.tst='fail';P.tmsg='Could not read the photo.';draw()}};
+  $('#sf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{upPhoto(o.orderId,await fromFile(f,1000,.7),'selfie')}catch(x){P.sst='fail';P.smsg='Could not read the photo.';draw()}};
+  const rt=$('#rt');if(rt)rt.onclick=()=>upPhoto(o.orderId,P.tdata,'tubes');const rs=$('#rs');if(rs)rs.onclick=()=>upPhoto(o.orderId,P.sdata,'selfie');
+  if(!TB)api('fieldTubes',{}).then(r=>{TB=r;if(cur===o.orderId)draw()}).catch(()=>{});
+  $('#tt').onchange=e=>P.tt=e.target.value;$('#sn').oninput=e=>P.sc=e.target.value;
+  $('#sa').onclick=()=>{const c=($('#sn').value||'').trim();if(!c)return $('#se').textContent='Enter or scan a barcode.';addTube(o,c,$('#tt').value)};
+  $('#sc').onclick=()=>scanCamera(c=>addTube(o,c,$('#tt').value));
   if(need){
     const showQR=()=>{const q=$('#qr');if(q&&!q.firstChild&&window.QRCode&&cfg)new QRCode(q,{text:upiLink(o),width:180,height:180})};
     document.querySelectorAll('[name=pm]').forEach(r=>r.onchange=()=>{P.pm=r.value;$('#up').hidden=r.value!=='UPI';showQR()});
@@ -154,8 +184,11 @@ function vDetail(){
     $('#ut').oninput=e=>P.ut=e.target.value;$('#fu').onchange=e=>P.fu=e.target.checked}
   $('#cm').onclick=async()=>{const e=$('#ce');e.textContent='';
     if(o.amount<=0)return e.textContent='The amount is not set yet. Ask admin to set it, then tap Refresh.';
-    if(!has)return e.textContent='Upload the tube/sample photo first.';
+    if(!has)return e.textContent='Upload the tubes photo first.';
+    if(!hasS)return e.textContent='Take the selfie with the patient first.';
+    if(!tubes.length)return e.textContent='Scan at least one tube barcode.';
     const d={orderId:o.orderId};
+    if(need2.length){if(!confirm('Tube(s) not scanned: '+need2.join(', ')+'.\nComplete anyway? This is recorded as a mistake.'))return;d.confirmMissing=1}
     if(need){if(!P.fu)return e.textContent='Please confirm the full amount was collected.';const mode=P.pm||'Cash';d.paymentMode=mode;d.amount=o.amount;
       if(mode==='UPI'){d.utr=(P.ut||'').replace(/\s/g,'');if(!/^\d{12}$/.test(d.utr))return e.textContent='Enter the 12-digit UTR number.'}}
     if(!confirm('Complete this patient?'))return;
