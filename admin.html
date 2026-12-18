@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Health Space Admin</title>
-<link rel="manifest" href="admin.webmanifest"><meta name="theme-color" content="#0a8fd1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HS Admin"><link rel="icon" type="image/png" href="../icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a8fd1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HS Admin"><link rel="icon" type="image/png" href="../icons/icon-192.png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <style>
 :root{--b:#0a8fd1;--o:#f15a24;--n:#2b3990;--l:#dde5f0;--m:#5d6785}
 *{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:#f4f8fc;color:#1c2340}
@@ -45,13 +45,13 @@ function form(title,html,ok,fn){modal(`<h3>${title}</h3><form id="fm">${html}<p 
   $('#fm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{await fn(Object.fromEntries(new FormData(e.target)));D.close();await reload()}catch(x){$('#fe').textContent=x.message;b.disabled=false}}}
 
 async function boot(){$('#lg').hidden=true;$('#app').hidden=false;$('#who').textContent=U.name+' · '+U.role;
-  const tabs=[['dash','Dashboard'],['orders','Orders'],['pk','Packages',can('pkg')],['ph','Phlebotomists'],['ts','Tests',can('pkg')],['rp','Reports'],['at','Attendance']].filter(t=>t[2]!==false);
+  const tabs=[['dash','Dashboard'],['orders','Orders'],['pk','Packages',can('pkg')],['ph','Phlebotomists'],['ts','Tests',can('pkg')],['fu','Follow-ups',can('ops')],['rp','Reports'],['at','Attendance']].filter(t=>t[2]!==false);
   $('#nv').innerHTML=tabs.map(t=>`<button class="tab" data-t="${t[0]}">${t[1]}</button>`).join('');
   $('#nv').onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;draw()}};await reload()}
 async function reload(){const m=$('#mn');
-  try{[A,PH]=await Promise.all([api('adminOrders'),api('adminPhlebos')]);if(can('pkg')){P=await api('adminPackages');TS=await api('adminTests')}draw()}
+  try{[A,PH]=await Promise.all([api('adminOrders'),api('adminPhlebos')]);if(can('pkg')){P=await api('adminPackages');TS=await api('adminTests')}if(can('ops'))FU=await api('adminFollowUps');draw()}
   catch(e){m.innerHTML=`<p class="err">${E(e.message)} <button class="btn" onclick="reload()">Retry</button></p>`}}
-function draw(){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));({dash,orders,pk,ph,ts,rp,at:att})[tab]()}
+function draw(){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));({dash,orders,pk,ph,ts,fu,rp,at:att})[tab]()}
 const live=A=>A.filter(o=>o.status!=='Cancelled');
 
 function dash(){const t=today(),L=live(A),n=s=>L.filter(o=>o.status===s).length,paid=L.filter(o=>o.paymentStatus==='Paid'),
@@ -88,7 +88,11 @@ function pk(){$('#mn').innerHTML=`<div class="bar"><button class="btn" id="np">+
 function pform(p){form(p.id?'Edit package':'New package',`<label>Title<input name="title" value="${E(p.title)}" required></label><label>Selling price (₹)<input name="price" type="number" min="1" value="${p.price||''}" required></label><label>MRP (₹)<input name="mrp" type="number" value="${p.mrp||''}"></label><label>Lab partner<input name="lab" value="${E(p.lab)}"></label><label>Tests (one per line)<textarea name="tests" rows="6">${E((p.tests||[]).join('\n'))}</textarea></label><label>Display order<input name="order" type="number" value="${p.order||''}"></label><label><input type="checkbox" name="active" value="1" style="width:auto"${p.active?' checked':''}> Active (visible in Patient app)</label>${p.id?'<button type="button" class="btn g" id="dp" style="margin-bottom:8px">Delete package</button>':''}`,'Save',d=>api('adminSavePackage',{...d,id:p.id,active:d.active==='1'}));
   const b=$('#dp');if(b)b.onclick=async()=>{if(confirm('Delete this package permanently? Old orders keep their own copy of name/price. Use Active=off to just hide it.')){try{await api('adminDeletePackage',{id:p.id});D.close();reload()}catch(x){$('#fe').textContent=x.message}}}}
 
-let TS=[];
+let TS=[],FU=[];
+function fu(){const t=today(),due=FU.filter(x=>x.status==='Pending'&&x.due<=t).length;
+  $('#mn').innerHTML=`<p style="margin:0 0 8px"><b>${due}</b> follow-up(s) due today or overdue · repeats every ${FU[0]?FU[0].months:3} month(s) after each follow-up</p><div class="w"><table><thead><tr><th>Due</th><th>Patient</th><th>Mobile</th><th>Last package</th><th>Status</th><th></th></tr></thead><tbody id="tb">${FU.map(x=>{const od=x.status==='Pending'&&x.due<=t,m=encodeURIComponent('Hello '+x.name+', this is Health Space, Nashik. It has been '+x.months+' month(s) since your last health checkup. A regular follow-up test helps you track your health. Would you like us to arrange a home sample collection?');
+    return`<tr${od?' style="background:#fff4e5"':''}><td>${E(x.due)}</td><td>${E(x.name)}</td><td>${E(x.mobile)}</td><td>${E(x.package)}</td><td>${badge(x.status)}${x.note?'<br><small>'+E(x.note)+'</small>':''}</td><td style="white-space:nowrap">${x.status==='Pending'?`<a class="btn g" target="_blank" rel="noopener" href="https://wa.me/91${E(x.mobile)}?text=${m}">WhatsApp</a> <button class="btn" data-a="done" data-r="${x.row}" data-m="${E(x.mobile)}">Done</button> <button class="btn g" data-a="snooze" data-r="${x.row}" data-m="${E(x.mobile)}">+7 days</button> <button class="btn g" data-a="stop" data-r="${x.row}" data-m="${E(x.mobile)}">Stop</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="6">No follow-ups yet. They appear automatically after a sample is collected.</td></tr>'}</tbody></table></div>`;
+  $('#tb').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;b.disabled=true;try{await api('adminFollowUpAct',{row:+b.dataset.r,mobile:b.dataset.m,act:b.dataset.a});await reload()}catch(x){alert(x.message);b.disabled=false}}}
 function ts(){const cats=[...new Set(TS.map(t=>t.category))].sort();
   $('#mn').innerHTML=`<div class="bar"><input id="tq" placeholder="Search test" value="${E(F.tq||'')}"><select id="tcat"><option value="">All categories</option>${cats.map(c=>`<option${F.tc===c?' selected':''}>${E(c)}</option>`).join('')}</select><button class="btn" id="nt">+ Add test</button><button class="btn g" id="tcsv">Export CSV</button></div><div class="w"><table><thead><tr><th>Test</th><th>Category</th><th>Reporting</th><th>Price</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table></div>${TS.length?'':'<p class="err">No tests found. Open the Web App link with ?action=tests once (it fills the list), then tap Retry / reload.</p>'}<p style="color:var(--m);font-size:.85rem">${TS.length} tests. Tap a test to edit its price. Inactive tests are hidden from the Patient app.</p>`;
   const rows=()=>{const q=(F.tq||'').toLowerCase();return TS.filter(t=>(!q||(t.name+' '+t.category).toLowerCase().includes(q))&&(!F.tc||t.category===F.tc))},
