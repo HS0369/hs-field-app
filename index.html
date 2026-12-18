@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0098da">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <title>HS Field App</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAABVCAMAAAC2ExxlAAAAkFBMVEUAAABJyPXyWyTy9vXFFwezFwrsimfxdkyZ2eym7PWv3ezmtafoo42K1/D6rKz6dnZ29vY9yfPb2dnxsG92uPv/BAQA//+5dHSKVlz/dBFqsdTqxrdttrZ1kqqwsP/mlXe4Kioyuv+qqqrvnYMAf/9/f38AAP9+0+2xYxWxsWMftLR/AAB9d42dm6H//wD//6GY4WH+AAAAMHRSTlMA/v4S/v7r/KEFZWie1gUCA/xKBAMBAQP+Av5XA/8DtAMDA9MCAgGrAwMDAv/+AQS6ULylAAAEhUlEQVR42q1a2ZaiQAwNRAuUVRR7bB177559/v/vpgBHWQrI0vXQD30O5JrcmxRJAEbPew4YekkSIuxAejDdppnw2ROsveas4Qll77ir/2aip1dX+54XAuSSdxwAi+hozaPOvkWAcOa/I4PIBH5gYoSUb3/ltU+C9l98+4FfH4OwZXIH0PP6CJhU3F7tWwRHKDnPvr1j4vVPATmy+IfG91sIDvSncQ+hNzxr+JFzfNiy7/tBTKcintBlvxYD9R3ZAV98v4uATMUVuO1vPHJOKkuI/f55Qcg09jliyCAOBgCIYugmgMFBSkpKWwLoICBQ8TQQ4ICKs3n5bsQ+hYqn6d9PomLaE0DnWCo+sxKQm4pTRMjKCfs1Ee5Gn7UFOPHmzyQCLDH2p44pRuU4mgA4YnALoIfALQb8ATT7FkEBqz+zFYDpg/1unoBtMbwjSwAdBJG9KnATQJ+Ka9g/z1aAUQTHYRRY9msq/h0QgWq/jkJPCzuufQcV8UC1X/ugw4PzfAJwImjXpj9biH3yMfgTlfb7l5SMRMBbTmzVRmICcorhmpeZ9v0gugYBdzYBbST2rRjwgiAFOgH+B6FsiLg/kxOQmwhnlgBu5+GihEqAGxWCE7yV/SsYJQjNBQWFBOzk5ZIjgJsLsEqIOykBO1SU2PeD474KQKEJwAUBTwAtKQKi0gEN+N8i+9XtZMVPwQ4A919kAIIjPMGH1v8WAyxlAOoYePrzVWrfN6DJQTf7CzmAT3DA/VLsgE8BcP9F7gA/0Gqgtq8CoKbAr+VCbt8CSPQEVDjAckBvfyGnoB5ARUCNA+yVQAfA2tcwwPcjUNpXArBXEq0AtBEAJQHVEQBVBl4slyoH2OuAPA9UAqgAaBwQ20tpqCPgQueAEsW1oLa/XCgd8Ci+j3xtBKB0QPV1iAoB6LKg/TasP4xCmQDqo3LAAzazJJQKoNLAQhUAbFqj/Fvx74aAqjpoFfC9aQ3s+Too4BIAuQNM+r85IPgysp6LAx0D2h2iFZcFBeAjRIEqC0ftHtmOJ4R1NTC4AwwUGqwzUGtExXFBiHVbyiKIxb//BR+x26IsGO2QV7z0JCGKjSIDdrv05Cb1bdyAP0HQFmrs/+23aYk02Hid3ujz1saB3ZhwtsotDQh9uqpBvesPZyLDrgCZeFQSDrrT9l2FYdpPx4Y1IVEAXd9lvDDEuMXRcVU4S8DcOSMDehgecHzihq/Tt6PEEsU9JPpGDoPBqYkfPk0iWI/Pqb4Rw2DmxtfjZWEzZb8OAwGBJeD3mZnruBjC6bE5HuaJYO3Pj67PTgSbcQK0BDmXFmPq+oArJRFm5pUagukKSNp+yPcOKpJm9lBOhcFewagbVUMxrIkrPDYMLyIBzlBxTV4hsrXBXaINb5Vp1UGQMFaY0J0WRyvABIIrFRPM3xgbUI8ONZAEOJBjeK0Ab6xH02FajIG/0YdWDB/NrgJ3E+65H4aYs0TVrk3VN4NkEw/L7hYXHmQrjavXeqIlebR9VzMI0pVKyHPhIuVNDYER7BJ+xsGqRBvzEOFMBfwHle5Q21DVB9QAAAAASUVORK5CYII=">
 <style>
@@ -97,7 +98,7 @@ async function load(){
 function draw(){
   $('#sy').innerHTML=esc(sync)+' <button class="lnk" id="rf">Refresh</button>';$('#rf').onclick=()=>load();
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===(cur?'orders':tab)));
-  const m=$('#mn');m.onclick=e=>{const d=e.target.closest('[data-d]'),s=e.target.closest('[data-s]');if(d){cur=d.dataset.d;P={};draw()}if(s)start(s.dataset.s,s)};
+  const m=$('#mn');m.onclick=e=>{const d=e.target.closest('[data-d]'),s=e.target.closest('[data-s]');if(d){history.pushState({d:1},'');cur=d.dataset.d;P={};draw()}if(s)start(s.dataset.s,s)};
   if(!D){m.innerHTML=sync.startsWith('⚠')?'<p class="msg err">Could not load your orders. Tap Refresh to retry.</p>':'<p class="msg">Loading…</p>';return}
   cur?vDetail():({home:vHome,orders:vOrders,col:vCol})[tab]()}
 
@@ -109,7 +110,7 @@ function vHome(){const s=D.stats,dt=new Date().toLocaleDateString('en-IN',{timeZ
 
 const maps=o=>o.lat&&o.lng?`https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lng}&travelmode=driving`:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([o.landmark,o.address,o.pincode,'Nashik, Maharashtra, India'].filter(Boolean).join(', ')),
   mapLbl=o=>o.lat&&o.lng?'🧭 Navigate':'🗺 Map';
-const info=o=>`<div class="meta">📱 ${esc(o.mobile)}<br>📍 ${esc(o.address)}${o.landmark?', '+esc(o.landmark):''} – ${esc(o.pincode)}${o.lat&&o.lng?' <span class="bd ok">exact location</span>':''}<br>🧪 ${esc(o.package)} · <b>${o.amount>0?inr(o.amount):'Price to be confirmed'}</b>${o.tests?`<br>📝 ${esc(o.tests)}`:''}${o.hasRx?'<br>📄 Prescription attached':''}<br>📅 ${esc(o.date)} · 🕒 ${esc(o.slot)}<br>💳 <span class="bd ${o.paymentStatus==='Paid'?'ok':'w'}">${esc(o.paymentStatus)}</span></div>`;
+const info=o=>`<div class="meta">📱 ${esc(o.mobile)}<br>📍 ${esc(o.address)}${o.landmark?', '+esc(o.landmark):''} – ${esc(o.pincode)}${o.lat&&o.lng?' <span class="bd ok">exact location</span>':''}<br>🧪 ${esc(o.package)} · <b>${o.amount>0?inr(o.amount):'Price to be confirmed'}</b>${o.tests?`<br>📝 ${esc(o.tests)}`:''}${o.hasRx?'<br>📄 Prescription attached':''}${o.persons>1?`<br>👥 <b>${o.persons} persons</b>${o.others?': '+esc(o.others):''}`:''}<br>📅 ${esc(o.date)} · 🕒 ${esc(o.slot)}<br>💳 <span class="bd ${o.paymentStatus==='Paid'?'ok':'w'}">${esc(o.paymentStatus)}</span></div>`;
 const card=(o,up)=>`<div class="card${!o.locked&&!up?' act':''}"><div class="row sb"><h3>${esc(o.name)}</h3><span class="bd">${esc(o.status)}</span></div>${info(o)}
   <div class="acts"><a class="btn lt" href="tel:${esc(o.mobile)}">📞 Call</a><a class="btn lt" target="_blank" rel="noopener" href="${maps(o)}">${mapLbl(o)}</a><button class="btn lt" data-d="${esc(o.orderId)}">Details</button>
   ${o.status==='In Progress'?`<button class="btn" data-d="${esc(o.orderId)}">Complete</button>`:(!o.locked&&!up&&o.status==='Assigned'?`<button class="btn" data-s="${esc(o.orderId)}">Start</button>`:'')}</div>
@@ -119,7 +120,7 @@ function vOrders(){const q=D.queue,u=D.upcoming;
 
 async function start(id,b){b.disabled=true;b.textContent='Starting…';
   try{await api('fieldStart',{orderId:id});toast('Order started')}catch(x){alert('Could not start: '+x.message)}
-  await load();if(D&&D.queue.some(o=>o.orderId===id&&o.status==='In Progress')){cur=id;P={};draw()}}
+  await load();if(D&&D.queue.some(o=>o.orderId===id&&o.status==='In Progress')){if(!cur)history.pushState({d:1},'');cur=id;P={};draw()}}
 
 const upiLink=o=>`upi://pay?pa=${cfg.UpiId}&pn=${encodeURIComponent(cfg.UpiName)}&am=${o.amount}&cu=INR&tn=${encodeURIComponent('Order '+o.orderId)}`;
 async function upPhoto(id,data){P.st='up';P.data=data;P.ok=0;draw();
@@ -142,7 +143,7 @@ function vDetail(){
   else if(o.status==='Assigned'&&!o.locked&&D.queue.includes(o))h+=`<button class="btn full" data-s="${esc(o.orderId)}">Start service</button>`;
   else if(o.status==='Collected')h+=`<div class="card ok">✓ Collected at ${esc(o.completedAt)} · ${esc(o.paymentMode||'—')} · ${esc(o.paymentStatus)}</div>`;
   else h+=D.upcoming.includes(o)?`<p style="color:#b43c0c;font-weight:700">📅 Scheduled for ${esc(o.date)}. You can start this order on that day.</p>`:'<p class="mut">🔒 Locked – finish the current / first patient first.</p>';
-  m.innerHTML=h;$('#bk').onclick=()=>{cur=null;P={};draw()};
+  m.innerHTML=h;$('#bk').onclick=()=>{if(history.state&&history.state.d)history.back();else{cur=null;P={};draw()}};
   if(!prog)return;
   $('#ph').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{upPhoto(o.orderId,await fromFile(f,1200,.72))}catch(x){P.st='fail';P.msg='Could not read the photo.';draw()}};
   const rt=$('#rt');if(rt)rt.onclick=()=>upPhoto(o.orderId,P.data);
@@ -166,9 +167,11 @@ function vCol(){const c=D.collected,t=istDay(),td=c.filter(o=>o.completedAt.slic
   $('#mn').innerHTML=`<div class="card"><b>Today’s summary</b><div class="tiles">${[['Collected',td.length],['Total value',inr(sum(()=>1))],['Cash',inr(sum(o=>o.paymentMode==='Cash'))],['UPI / online',inr(sum(o=>o.paymentMode!=='Cash'))]].map(x=>`<div class="tile"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div></div>`
   +(c.length?c.map(o=>`<div class="card" data-d="${esc(o.orderId)}"><div class="row sb"><h3>${esc(o.name)}</h3><span class="bd ok">Collected</span></div><div class="meta">🧪 ${esc(o.package)}<br><b>${inr(o.amount)}</b> · ${esc(o.paymentMode||'—')} · ${esc(o.paymentStatus)}<br>📅 ${esc(o.completedAt.slice(0,10))} · 🕒 ${esc(o.completedAt.slice(11,16))}</div></div>`).join(''):'<p class="msg">No collected orders in this session yet.</p>')}
 
+window.addEventListener('popstate',()=>{if(cur&&D){cur=null;P={};draw()}});
 setInterval(()=>{if(S.tok&&Date.now()>S.exp)logout('Session expired (12 hours). Please login again.')},30000);
 setInterval(()=>{if(S.tok&&S.att&&!cur&&!document.hidden)load()},60000);
 if(S.tok&&Date.now()<S.exp){S.att?enter():vSelfie()}else{localStorage.removeItem('hsf');S={};vLogin()}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
