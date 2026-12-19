@@ -22,7 +22,7 @@ input,select,textarea{font-size:16px}#nv{display:flex;overflow-x:auto;max-width:
 @media(max-width:700px){.rt table{display:table;min-width:640px}.rt thead{display:table-header-group}.rt tbody{display:table-row-group}.rt tr{display:table-row;padding:0;border-bottom:0}.rt td{display:table-cell;padding:9px 10px}.rt td:first-child{color:inherit;font-weight:400}}
 </style></head><body>
 <div id="lg" hidden><h1>Health<span>Space</span> Admin</h1><form id="lf"><label>Username<input name="username" autocomplete="username"></label><label>Password<input name="password" type="password" autocomplete="current-password"></label><p class="err" id="le"></p><button class="btn" style="width:100%">Login</button></form></div>
-<div id="app" hidden><header><h1>Health<span>Space</span> Admin</h1><nav id="nv"></nav><span id="who" style="font-size:.85rem;color:var(--m)"></span><button class="btn g" onclick="out()">Logout</button></header><main id="mn"></main></div>
+<div id="app" hidden><header><h1>Health<span>Space</span> Admin</h1><nav id="nv"></nav><button class="btn" id="pn" hidden></button><span id="who" style="font-size:.85rem;color:var(--m)"></span><button class="btn g" onclick="out()">Logout</button></header><main id="mn"></main></div>
 <dialog id="d"></dialog>
 <script>
 const API='https://script.google.com/macros/s/AKfycbze0YahBu--60tTj1o2OrczXfZzL-EC56hRGWn6IAHy-U9t8-OS--yjbIzA7iy4L5uc/exec';   // <-- Apps Script Web App URL (ends with /exec)
@@ -45,7 +45,7 @@ function modal(h){D.innerHTML='<button class="x" onclick="D.close()">×</button>
 function form(title,html,ok,fn){modal(`<h3>${title}</h3><form id="fm">${html}<p class="err" id="fe"></p><button class="btn">${ok}</button></form>`);
   $('#fm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{await fn(Object.fromEntries(new FormData(e.target)));D.close();await reload()}catch(x){$('#fe').textContent=x.message;b.disabled=false}}}
 
-async function boot(){$('#lg').hidden=true;$('#app').hidden=false;$('#who').textContent=U.name+' · '+U.role;
+async function boot(){$('#lg').hidden=true;$('#app').hidden=false;$('#who').textContent=U.name+' · '+U.role;if(!myRoles().includes('Super Admin'))punchInit();
   const tabs=[['dash','Dashboard'],['orders','Orders'],['pk','Packages',can('pkg')],['ph','Phlebotomists',can('sup')],['ts','Tests',can('pkg')],['fu','Follow-ups',can('ops')],['rp','Reports',can('rep')],['os','Outsource',can('ops')],['at','Attendance',can('sup')],['st','Staff & Roles',can('staff')]].filter(t=>t[2]!==false);
   $('#nv').innerHTML=tabs.map(t=>`<button class="tab" data-t="${t[0]}">${t[1]}</button>`).join('');
   $('#nv').onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;draw()}};await reload()}
@@ -164,13 +164,27 @@ function rp(){const t=today();F.rf=F.rf||t.slice(0,8)+'01';F.rt=F.rt||t;F.rg=F.r
    +tbl('pending-payments','Pending payments',[['orderId','Order'],['date','Date'],['name','Patient'],['mobile','Mobile'],['package','Package'],['amount','Amount',inr],['paymentStatus','Payment'],['status','Status']],r.pending)}
   catch(x){$('#rb').innerHTML=`<p class="err">${E(x.message)}</p>`}};
  $('#rl').onclick=run;$('#rb').onclick=e=>{const x=e.target.dataset.x;if(x)csv(R[x].c,R[x].r,x)};run()}
+const shrink=(f,w,q)=>new Promise((ok,no)=>{const r=new FileReader();r.onerror=()=>no(new Error('Could not read the photo.'));r.onload=()=>{const i=new Image();i.onerror=()=>no(new Error('Could not read the photo.'));i.onload=()=>{const k=Math.min(1,w/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',q))};i.src=r.result};r.readAsDataURL(f)});
+let MY=null;
+function punchPaint(){const b=$('#pn');b.hidden=false;const t=MY&&MY.today;
+  if(!t){b.textContent='🟢 Punch in';b.disabled=false;b.className='btn'}else if(!t.outTime){b.textContent='🔴 Punch out (in '+t.inTime+')';b.disabled=false;b.className='btn o'}else{b.textContent='✓ Done · '+t.hours+' h';b.disabled=true;b.className='btn g'}}
+async function punchInit(){try{MY=await api('adminMyAttendance',{});punchPaint();
+  if(!MY.today&&MY.now>MY.shift.start)$('#mn').insertAdjacentHTML('beforebegin','<p class="err" id="pnw" style="margin:6px 16px">You have not punched in today (shift '+E(MY.shift.start)+'–'+E(MY.shift.end)+').</p>')}catch(x){}
+  $('#pn').onclick=()=>{const t=MY&&MY.today;
+    if(!t)return modal(`<h3>Punch in</h3><p>Take a selfie to mark your attendance. Shift ${E(MY.shift.start)}–${E(MY.shift.end)}.</p><input type="file" id="pf" accept="image/*" capture="user"><p class="err" id="pe"></p>`),$('#pf').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#pe').textContent='Uploading…';
+      try{MY=await api('adminPunch',{act:'in',image:await shrink(f,900,.7)});punchPaint();const w=$('#pnw');if(w)w.remove();D.close()}catch(x){$('#pe').textContent=x.message}};
+    if(!t.outTime&&confirm('Punch out now?'+(MY.now<MY.shift.end?'\nShift ends at '+MY.shift.end+' – this will be marked Early out.':'')))api('adminPunch',{act:'out'}).then(r=>{MY=r;punchPaint()}).catch(x=>alert(x.message))}}
 function att(){const t=today();F.af=F.af||new Date(Date.now()-6*864e5).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});F.ato=F.ato||t;
  $('#mn').innerHTML=`<div class="bar"><input type="date" id="af" value="${F.af}"><input type="date" id="ato" value="${F.ato}"><button class="btn" id="al">Load</button></div><div id="ab"></div>`;
  const run=async()=>{F.af=$('#af').value;F.ato=$('#ato').value;$('#ab').textContent='Loading…';
   try{const r=await api('adminAttendance',{from:F.af,to:F.ato}),m=F.af<=t&&F.ato>=t?PH.filter(p=>p.active&&!r.some(x=>x.mobile===p.mobile&&x.date===t)).map(p=>p.name):[];
    R.att={c:['date','time','name','mobile'],r};
-   $('#ab').innerHTML=(m.length?`<p class="err">Not marked today: ${E(m.join(', '))}</p>`:'')+`<h3>Attendance (${r.length}) <button class="btn g" data-x="att">Export CSV</button></h3><div class="w rt"><table><thead><tr><th>Date</th><th>Time</th><th>Phlebotomist</th><th>Mobile</th><th>Selfie</th></tr></thead><tbody>${r.map((x,i)=>`<tr><td>${E(x.date)}</td><td>${E(x.time)}</td><td>${E(x.name)}</td><td>${E(x.mobile)}</td><td><button class="btn g" data-s="${i}">View</button></td></tr>`).join('')||'<tr><td>No records</td></tr>'}</tbody></table></div>`;
-   $('#ab').onclick=async e=>{const x=e.target.dataset.x,s=e.target.dataset.s;if(x)csv(R.att.c,R.att.r,'attendance');
+   let sa={rows:[],missing:[]};try{sa=await api('adminStaffAttendance',{from:F.af,to:F.ato})}catch(z){}
+   R.sat={c:['date','name','role','inTime','outTime','hours','status'],r:sa.rows};
+   const staffH=`<h3>Office staff (${sa.rows.length}) <button class="btn g" data-x="sat">Export CSV</button></h3>${sa.missing.length?`<p class="err">Not punched in today: ${E(sa.missing.join(', '))}</p>`:''}<div class="w rt"><table><thead><tr><th>Date</th><th>Name</th><th>Role</th><th>In</th><th>Out</th><th>Hours</th><th>Status</th><th>Selfie</th></tr></thead><tbody>${sa.rows.map((x,i)=>`<tr${/Late|Early/.test(x.status)?' style="background:#fff4e5"':''}><td>${E(x.date)}</td><td>${E(x.name)}</td><td>${E(x.role)}</td><td>${E(x.inTime)}</td><td>${E(x.outTime||'—')}</td><td>${x.hours||'—'}</td><td>${E(x.status)}</td><td><button class="btn g" data-p="${i}">View</button></td></tr>`).join('')||'<tr><td colspan="8">No records</td></tr>'}</tbody></table></div><p style="color:var(--m);font-size:.85rem">Shift ${E(sa.shift?sa.shift.start+'–'+sa.shift.end:'')}. Late = after start + grace. Change times in the Settings tab of the sheet (StaffShiftStart, StaffShiftEnd, StaffGraceMin).</p>`;
+   $('#ab').innerHTML=staffH+'<hr>'+(m.length?`<p class="err">Not marked today: ${E(m.join(', '))}</p>`:'')+`<h3>Field phlebotomists (${r.length}) <button class="btn g" data-x="att">Export CSV</button></h3><div class="w rt"><table><thead><tr><th>Date</th><th>Time</th><th>Phlebotomist</th><th>Mobile</th><th>Selfie</th></tr></thead><tbody>${r.map((x,i)=>`<tr><td>${E(x.date)}</td><td>${E(x.time)}</td><td>${E(x.name)}</td><td>${E(x.mobile)}</td><td><button class="btn g" data-s="${i}">View</button></td></tr>`).join('')||'<tr><td>No records</td></tr>'}</tbody></table></div>`;
+   $('#ab').onclick=async e=>{const x=e.target.dataset.x,s=e.target.dataset.s,pi=e.target.dataset.p;if(x==='att')csv(R.att.c,R.att.r,'attendance');if(x==='sat')csv(R.sat.c,R.sat.r,'staff_attendance');
+    if(pi!==undefined){const w=sa.rows[pi];show('<p>Loading…</p>');try{const p=await api('adminPhoto',{url:w.inPhoto});show(`<h3>${E(w.name)} · ${E(w.date)} in ${E(w.inTime)}</h3><img src="${p.dataUrl}" style="width:100%;border-radius:8px">`)}catch(z){show('<p class="err">'+E(z.message)+'</p>')}}
     if(s!==undefined){show('<p>Loading…</p>');try{const p=await api('adminPhoto',{url:r[s].selfie});show(`<h3>${E(r[s].name)} · ${E(r[s].date)} ${E(r[s].time)}</h3><img src="${p.dataUrl}" style="width:100%;border-radius:8px">`)}catch(z){show('<p class="err">'+E(z.message)+'</p>')}}}}
   catch(x){$('#ab').innerHTML=`<p class="err">${E(x.message)}</p>`}};
  $('#al').onclick=run;run()}
