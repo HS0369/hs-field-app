@@ -86,9 +86,11 @@ async function vSelfie(msg){
   catch(x){$('#alt').hidden=false;$('#cap').hidden=true;e.textContent='Camera permission denied or unavailable.'}}
 
 function shell(){
-  V.innerHTML=`<header><img class="av" src="${S.selfie||LOGO}" alt=""><div><b>${esc(S.name)}</b><div class="mut sm">${esc(S.mobile)}</div></div><button class="btn lt sm" id="lo">Logout</button></header>
+  V.innerHTML=`<header><img class="av" src="${S.selfie||LOGO}" alt=""><div><b>${esc(S.name)}</b><div class="mut sm">${esc(S.mobile)}</div></div><button class="btn lt sm" id="pw">🔑</button><button class="btn lt sm" id="lo">Logout</button></header>
   <div class="sync" id="sy"></div><main id="mn"></main><nav class="tabs"><button data-t="home">🏠 Home</button><button data-t="orders">👥 Orders</button><button data-t="col">✓ Collected</button></nav>`;
   $('#lo').onclick=()=>confirm('Logout from this device?')&&logout();
+  $('#pw').onclick=async()=>{const o=prompt('Old password (first time: your mobile number)');if(o===null)return;const n=prompt('New password (6+ characters)');if(!n)return;const n2=prompt('Type the new password again');if(n!==n2)return alert('Passwords do not match.');
+    try{await api('fieldPassword',{oldPassword:o,newPassword:n});alert('Password changed ✓ Use it from the next login.')}catch(x){alert(x.message)}};
   $('.tabs').onclick=e=>{const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;cur=null;draw()}}}
 async function enter(){tab='home';cur=null;D=null;shell();api('config').then(c=>cfg=c).catch(()=>{});await load()}
 async function load(){
